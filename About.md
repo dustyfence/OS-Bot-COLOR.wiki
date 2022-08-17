@@ -30,9 +30,7 @@ For more, see the [OSRS Wiki](https://oldschool.runescape.wiki/w/Botting#Colour_
 
 Luckily, OSRS-Bot-COLOR was designed with the cons of color bots in mind. COLOR uses computer vision to compensate for the lack of access to game information (E.g., image recognition, optical character recognition, OpenCV, etc.). This means that even though we can't access Runelite data directly, we can still make use of various plugins by scanning the game client for certain visuals. For instance, for a combat bot, we can use [NPC Indicators](https://github.com/runelite/runelite/wiki/NPC-Indicators) to tag the NPCs we'd like to attack with the blue outline -- then, our bot can identify the center pixel of each enclosed blue outline and decide which one to click.
 
-
 ![cows](https://user-images.githubusercontent.com/44652363/185220212-dbddec32-39a4-470c-9845-6468a786c31a.png)
-<h6>The color-separated image below is not exact, it's just an example.</h4>
 
 ![contours](https://user-images.githubusercontent.com/44652363/185220250-ca287f8c-a166-40ac-b246-1ee372722425.png)
 
