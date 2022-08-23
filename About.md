@@ -2,16 +2,6 @@
 
 OSRS Bot COLOR is a desktop application that allows you to organize, control, and monitor color bots for Old School Runescape and private server variants. Additionally, it is designed in such a way that helps inexperienced programmers create their own bots using our custom libraries.
 
-## Why I built it
-
-- I wanted to get some hands-on experience making UIs with Python.
-- I enjoyed writing scripts for private servers for coding practice.
-- I got tired of using my scripts from the command line or IDE.
-- I wanted a GUI interface to change options for my bots on the fly.
-- I wanted a GUI interface to control the bots (pause/play/stop) and monitor their progress.
-- I wanted to build a library of functions that make it easy to create additional bots using advanced computer vision.
-- I think there are a lot of people who are interested in scripting, but lack coding experience - so I thought it would be cool to make a program that would cater to them.
-
 ## What is a color bot?
 
 A color bot is one of the simplest ways to implement automation in Old School Runescape. They've been around since Runescape's debut and are still popular today. They typically function based on static pixel coordinates and their color values. Changes in pixel colors can prompt the bot to perform certain actions.
