@@ -34,7 +34,6 @@ OCR can be used on the [Opponent Information](https://github.com/runelite/runeli
 
 Fishing spots can be found by searching for the fish icon provided by the Fishing RuneLite plugin.
 
-
-
+![fish_sprite](https://user-images.githubusercontent.com/44652363/191095273-2ae29b24-0805-4d91-81c9-bda6d27160c0.png)
 
 These are just a few examples of how OSBC can leverage computer vision to make up for the lack of access to game information.
