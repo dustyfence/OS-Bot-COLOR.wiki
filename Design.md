@@ -4,9 +4,11 @@ OSBC is designed using the Model-View-Controller (MVC) pattern. This pattern is 
 
 ## UI Layout
 
-The UI is divided into two main sections: the *left-side panel*, and *right-side frame*. The words "panel" and "frame" may be used interchangedly.
+The UI is divided into two main sections: the *left-side panel*, and *right-side frame*. The words "panel" and "frame" may be used interchangeably.
 
-The left-side is used for navigation throughout the application, and the right-side is for displaying information and controlling bots.
+The left side is used for navigation throughout the application, and the right side is for displaying information and controlling bots.
+
+![UI layout](https://user-images.githubusercontent.com/44652363/191113126-552b59a4-7323-49e2-ac0b-ebd9482c591c.png)
 
 OSBC takes a "nearly-single file" approach to UI. This means that the components that make up the UI are divided into multiple files, but all of the files are imported into a single file, `OSRS Bot COLOR.py`. This is done to make it easier to navigate the codebase.
 
@@ -17,9 +19,15 @@ The UI is divided into the following files:
   - *`info_frame.py`*
   - *`output_log_frame.py`*
 
-One special UI component is the Options Builder. This is a utility that builds a dynamic window for collecting user input for how a bot should operate. It is defined in `options_builder.py`. It allows for a dyamic UI to be built at runtime.
+![Home View](https://user-images.githubusercontent.com/44652363/191113188-34e9130e-80ce-4f4e-9605-9c1704779e9f.png)
 
-**Much of these UI files should remain untouched by developers who are adding their own bots. It helps to understand how they function, but in practice, developers will only need to perform minor edits in the `OSRS Bot COLOR.py` file and Home Views should they be adding support for a new private server.**
+![Bot View](https://user-images.githubusercontent.com/44652363/191113196-5f57b90c-44b3-447d-a53b-4269421416de.png)
+
+One special UI component is the Options Builder. This is a utility that builds a dynamic window for collecting user input on how a bot should operate. It is defined in `options_builder.py`. It allows for a dynamic UI to be built at runtime.
+
+![Options Menu](https://user-images.githubusercontent.com/44652363/191113216-884fbe8c-1543-4120-bef2-1d97bc678046.png)
+
+**Many of these UI files should remain untouched by developers adding their own bots. It helps to understand how they function, but in practice, developers will only need to perform minor edits in the `OSRS Bot COLOR.py` file and Home Views should they be adding support for a new private server.**
 
 ## Class Diagram
  
