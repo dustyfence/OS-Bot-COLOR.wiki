@@ -31,5 +31,32 @@ One special UI component is the Options Builder. This is a utility that builds a
 
 **Many of these UI files should remain untouched by developers adding their own bots. It helps to understand how they function, but in practice, developers will only need to perform minor edits in the `OSRS Bot COLOR.py` file and Home Views should they be adding support for a new private server.**
 
-## Class Diagram
- 
+## Bot Architecture (Model)
+
+### Class Hierarchy
+
+In OSBC, bots are represented in code as classes in order to make them more modular, reusable, and organized. No matter what game a bot is being made for (whether that be OSRS or a private servers), they all share common qualities; for example, all bots have a name, a description, a current status, a worker thread, and the abiltity to start and stop itself. For this reason, OSBC uses an abstract base class, `Bot`, to represent all bots. This class is defined in `bot.py`.
+
+Additionally, some RuneScape based games offer RuneLite support, which allows for enhanced botting capabilities. Therefore, a further abstraction is made in the form of the abstract `RuneLiteBot` class, which inherits from `Bot`. This class is defined in `runelite_bot.py`. This class defines properties and functionality that is common to all RuneLite bots.
+
+While not necessary, it is wise for each game (OSRS or private server) to have its own base class that inherits from `Bot` or `RuneLiteBot`. This class should define properties and functionality that is specific to that game. For example, the `OSNRBot` (Near Reality RSPS) class inherits from `RuneLiteBot` and defines a function that allows the user to teleport to any location using the game's custom teleport interface - a feature that is unique to this game. Future bots for this game can be made by inheriting from `OSNRBot` so that they can take advantage of this functionality.
+
+-- insert class diagram here
+
+### Utilities
+
+OSBC also contains a number of utility classes that are used by bots. These utilities are decoupled from the bot classes so that they can be reused by other classes in the future. Some utilities include:
+- `bot_cv.py` - Contains functions for performing computer vision on the game client.
+- `runelite_cv.py` - Contains functions for performing computer vision specific to RuneLite features (E.g., tag color isolation).
+- `mouse_utils.py` - Contains functions for moving the mouse and clicking on the game client.
+- `options_builder.py` - Contains functions for building a dynamic UI for collecting user input on how a bot should operate.
+
+Because many of the computer vision functions are generic and verbose, they can be unintuitive to use on their own. It's likely they need to be used in a combined manner in order to arrive at a desired result. Therefore, it's recommended that computer vision function calls be encapsulated in user-intuitive functions. For instance, if I were to write a combat bot for a RuneLite game, we would require this bot to click on blue-outlined NPCs. It is *much wiser* to write a single function within the parent class called `get_nearest_npc()` that makes use of the computer vision utility functions rather than using them *directly* in the bot's code. In other words, if you're isolating colors and finding contours in your bot's main loop using cv utilities, you're probably doing it wrong. Make things easier by writing reusable, self-explanatory functions within parent classes.
+
+## Bot Control (Controller)
+
+OSBC uses a single controller instance to handle communication between the model and the view. This controller is defined in `bot_controller.py`. It is responsible for notifying bots when a user has requested that they start or stop, and it is responsible for notifying the view when a bot's internal status has changed. It also handles requests to update the view from the model (E.g., when a bot wants to log a message to the output log, it asks the controller to do so).
+
+As mentioned, only a *single instance* of the controller exists at runtime. This is necessary as the UI is a single-page design - so instead of each bot having its own dedicated view, they all share the same dynamic view. When a user selects a bot from the navigation panel, the UI will be cleared to a default state, the controller will redirect its model pointer to the bot in question, and the view will be updated according to that bot's properties.
+
+**This file can remain untouched by the developer. It is complete and fully functional for all future bots.**
