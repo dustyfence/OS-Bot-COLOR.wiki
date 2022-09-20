@@ -2,6 +2,8 @@
 
 OSBC is designed using the Model-View-Controller (MVC) pattern. This pattern is used to separate the application's logic from its presentation. Models, in this application, refer to *bots* (their properties, functions, etc.). Views refer to the *user interface* (the buttons, text, etc.). Communication between these two layers is handled by a single controller instance.
 
+![mvc](https://user-images.githubusercontent.com/44652363/191343466-d0031f66-9066-42ab-8108-09febf88d58c.png)
+
 ## UI Layout
 
 The UI is divided into two main sections: the *left-side panel*, and *right-side frame*. The words "panel" and "frame" may be used interchangeably.
