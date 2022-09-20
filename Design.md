@@ -33,6 +33,7 @@ One special UI component is the Options Builder. This is a utility that builds a
 
 ## Bot Architecture (Model)
 
+![OSRS Bot Class Diagram](https://user-images.githubusercontent.com/44652363/191372284-316b577b-6ee2-462b-a5dd-fea998facf0c.png)
 
 ### Class Hierarchy
 
