@@ -11,7 +11,8 @@ For more, see the [OSRS Wiki](https://oldschool.runescape.wiki/w/Botting#Colour_
 ### Pros:
 
 - They're easy to create. Even novice programmers will find that the creation of color-based scripts is intuitive.
-- They can be hard to detect when coded well. Color bots do not interact with the RuneScape/RuneLite client's code, so they cannot be affected by [counter-injection](https://runescape.wiki/w/ClusterFlutterer) methods .
+- They're good programming practice.
+- They can be hard to detect when coded well. Color bots do not interact with the RuneScape/RuneLite client's code, so they cannot be affected by [counter-injection](https://runescape.wiki/w/ClusterFlutterer) methods.
 
 ### Cons:
 
