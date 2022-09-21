@@ -41,13 +41,13 @@ In OSBC, bots are represented in code as classes in order to make them more modu
 
 Additionally, some RuneScape-based games offer RuneLite support, which allows for enhanced botting capabilities. Therefore, a further abstraction is made in the form of the abstract `RuneLiteBot` class, which inherits from `Bot`. This class is defined in `runelite_bot.py`. This class defines properties and functionality that are common to all RuneLite bots.
 
-While not necessary, it is wise for each game (OSRS or private server) to have its own base class that inherits from `Bot` or `RuneLiteBot`. This class should define properties and functionality that is specific to that game. For example, the `OSNRBot` (Near Reality RSPS) class inherits from `RuneLiteBot` and defines a function that allows the user to teleport to any location using the game's custom teleport interface - a feature that is unique to this game. Future bots for this game can be made by inheriting from `OSNRBot` so that they can take advantage of this functionality.
+While not necessary, it is wise for each game (OSRS or private server) to have its own base class that inherits from `Bot` or `RuneLiteBot`. This class should define properties and functionality that is specific to that game. For example, the `OSNRBot` (Near Reality RSPS) class inherits from `RuneLiteBot` and defines a function that allows the user to teleport to any location using the game's custom teleport interface - a feature that is unique to this game only. Future bots for this game can be made by inheriting from `OSNRBot` so that they can take advantage of this functionality as well.
 
 ### Utilities
 
 OSBC also contains a number of utility classes that are used by bots. These utilities are decoupled from the bot classes so that they can be reused by other classes in the future. Some utilities include:
 - `bot_cv.py` - Contains functions for performing computer vision on the game client.
-- `runelite_cv.py` - Contains functions for performing computer vision specific to RuneLite features (E.g., tag color isolation).
+- `runelite_cv.py` - Contains functions for performing computer vision specific to RuneLite features (E.g., RL tag color isolation, contour identification, etc.).
 - `mouse_utils.py` - Contains functions for moving the mouse and clicking on the game client.
 - `options_builder.py` - Contains functions for building a dynamic UI for collecting user input on how a bot should operate.
 
