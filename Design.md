@@ -49,6 +49,7 @@ OSBC also contains a number of utility classes that are used by bots. These util
 - `bot_cv.py` - Contains functions for performing computer vision on the game client.
 - `runelite_cv.py` - Contains functions for performing computer vision specific to RuneLite features (E.g., RL tag color isolation, contour identification, etc.).
 - `mouse_utils.py` - Contains functions for moving the mouse and clicking on the game client.
+- `record_mouse.py` - Allows you to record a sequence of clicks and screenshots for each.
 - `options_builder.py` - Contains functions for building a dynamic UI for collecting user input on how a bot should operate.
 
 Because many of the computer vision functions are generic and verbose, they can be unintuitive to use on their own. It's likely they need to be used in a combined manner in order to arrive at the desired result. Therefore, it's recommended that computer vision function calls be encapsulated in user-intuitive functions. For instance, if I were to write a combat bot for a RuneLite game, we would require this bot to click on blue-outlined NPCs. It is *much wiser* to write a single function within the parent class called `get_nearest_npc()` that makes use of the computer vision utility functions rather than using them *directly* in the bot's code. In other words, if you're isolating colors and finding contours in your bot's main loop using cv utilities, you're probably doing it wrong. Make things easier by writing reusable, self-explanatory functions within parent classes.
