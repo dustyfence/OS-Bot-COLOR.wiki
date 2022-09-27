@@ -23,6 +23,10 @@ If you need help at any point, feel free to ask for help in the [OSBC Discord](h
 5. Run `OSRS Bot COLOR.py`.
    1. In VS Code, you can do this by navigating to the `OSRS Bot COLOR.py`  file in the explorer on the left (found in the `./src/` folder), clicking it, then clicking the green `run` button in the top-right corner.
    
-Then the program should run, you should see the user interface pop up, and you should be ready to start developing your own bots!
+The program should run, and you should see the user interface. You can close this interface for now.
 
-# Your First Bot
+## Safety
+It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex.
+
+Consider creating a new account to use for botting. You should do this with a VPN, otherwise your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
+
