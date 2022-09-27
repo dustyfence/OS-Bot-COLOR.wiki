@@ -1,6 +1,6 @@
 # Getting Started
 
-This tutorial will walk you through the basics of creating your first OSBC bot. While not required, it is helpful to understand the basics of object-oriented programming (classes, object, methods, etc.). If you are not familiar with these concepts, just do your best to follow along with the tutorials and you will eventually get the hang of it.
+This tutorial will walk you through the basics of creating your first OSBC bot. While not required, it is helpful to understand the basics of object-oriented programming (classes, objects, methods, etc.). If you are not familiar with these concepts, just do your best to follow along with the tutorials and you will eventually get the hang of it.
 
 Alternatively, consider watching the official video tutorials on YouTube for a more detailed explanation of the concepts as they are introduced. **(Coming soon)**
 
