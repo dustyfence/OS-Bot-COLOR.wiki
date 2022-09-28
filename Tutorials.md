@@ -30,8 +30,8 @@ It's important to understand that Jagex is actively trying to detect and ban bot
 
 Consider creating a new account to use for botting. You should do this with a VPN, otherwise your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
 
-# Your First Bot (for beginners)
-Now that you have your development environment set up, it's time to write your first bot. This will be very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. In this tutorial, I'll be describing the necessary programming concepts as we encounter them.
+# Your First Bot
+Now that you have your development environment set up, it's time to write your first bot. This will be very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming (variables, loop basics). If you know that much, you should be able to follow along.
 
 ## Create the Bot class
 In OSBC, Bots are represented as Python [classes](https://www.w3schools.com/python/python_classes.asp). You can think of a class as a blueprint for an 'object', so we can make many objects from one class. If you aren't familiar with classes and objects, give [this](https://www.learnbyexample.org/python-classes-and-objects/) a quick read (3-minutes). It will make more sense as we move along.
@@ -245,4 +245,20 @@ def main_loop(self):
    self.log_msg("Bot has completed all of its iterations.")
    self.set_status(BotStatus.STOPPED)
 ```
+
+### OSBC Features (Inheritance & Utilities)
+
+Translating this into code is where things get tricky. OSBC has many utilities and built-in functions to get the job done.
+
+Remember when we created the `OSRSWoodcutter` class? We put `(RuneLiteBot)` in brackets after the name. This means that `OSRSWoodcutter` inherits all of the functions and properties of the `RuneLiteBot` class found in `./src/model/runelite_bot.py`. This is why we can call `self.setup_client()` in our `main_loop()` function. `setup_client()` is a function defined in `RuneLiteBot`, and since `OSRSWoodcutter` inherits from `RuneLiteBot`, it can use that function. Go read through that file to see what other functions are available. For woodcutting, we are going to make use of the `get_nearest_tag()` function.
+
+It's also worth noting the `RuneLiteBot` inherits from `Bot`, found in `./src/model/bot.py`. This class contains the properties and functionality common to *all* bots, no matter if they rely on RuneLite or not. This includes the `self.log_msg()` function, which is used to log messages to the UI, or the `self.set_status()` function, which is used to change the bot's status.
+
+These parent classes make use of *utilities*. Utilities are chunks of code that perform various tasks. For example, the `MouseUtils` utility is responsible for moving the mouse, clicking, trying to do so in a human-like manner. The `Runelite_CV` utility contains a bunch of functions that use computer vision to take screenshots, isolate color, calculate the center of outlines, search for images, etc. The `RuneLiteBot` class takes these complex calculations and wraps them in simple functions that we can use in our bot -- like `self.get_nearest_tag()`.
+
+See diagram below for a visual representation of the inheritance and utility relationships.
+
+**INSERT DIAGRAM HERE**
+
+### Write the Bot's Logic (continued)
 
