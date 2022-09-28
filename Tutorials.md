@@ -30,3 +30,219 @@ It's important to understand that Jagex is actively trying to detect and ban bot
 
 Consider creating a new account to use for botting. You should do this with a VPN, otherwise your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
 
+# Your First Bot (for beginners)
+Now that you have your development environment set up, it's time to write your first bot. This will be very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. In this tutorial, I'll be describing the necessary programming concepts as we encounter them.
+
+## Create the Bot class
+In OSBC, Bots are represented as Python [classes](https://www.w3schools.com/python/python_classes.asp). You can think of a class as a blueprint for an 'object', so we can make many objects from one class. If you aren't familiar with classes and objects, give [this](https://www.learnbyexample.org/python-classes-and-objects/) a quick read (3-minutes). It will make more sense as we move along.
+
+1. Navigate to `./src/model/osrs/`.
+2. Create a new file here called `woodcutter.py`.
+3. In the same folder, click the `example_bot.py` file, copy all of its contents (CTRL + A) and paste them into the `woodcutter.py` file.
+
+The `ExampleBot` class is the simplest template for a bot. All bots have 2 mandatory properties, and 4 mandatory functions/methods:
+
+*Your code will look different, this is simplified for demonstration.*
+```python
+class ExampleBot(Bot):
+
+   # 1st mandatory function
+   def __init__(self):
+      title = "Title here."  # 1st mandatory property
+      description = ("Description here.")  # 2nd mandatory property
+      super().__init__(title=title, description=description)
+
+   # 2nd mandatory function
+   def create_options(self):
+      pass
+
+   # 3rd mandatory function
+   def save_options(self, options: dict):
+      pass
+
+   # 4th mandatory function
+   def main_loop(self):
+      pass
+```
+We'll figure out what all of this means as we convert this template into a woodcutting bot.
+
+## Modify the Class Name & Imports
+1. At the top of the file, make sure the import statements match the example below.
+2. Change the class name from `ExampleBot` to `OSRSWoodcutter`.
+3. In the brackets, replace `Bot` with `RuneLiteBot`. We'll explain this later.
+
+```python
+from model.runelite_bot import RuneLiteBot
+from model.bot import BotStatus
+import time
+
+class OSRSWoodcutter(RuneLiteBot):
+```
+
+## Modify the Init Function
+The first function is called the *constructor*. This chunk of code is executed when we want to create an object for this bot - remember, a class is just a blueprint, and the `__init__()` function 'constructs' that blueprint into something we can actually use. It is inside this function that we define the properties of our bot.
+
+1. Change the title to "Woodcutter".
+2. Change the description to "This bot will chop tagged trees until the inventory is full, then drop the logs."
+3. Leave the rest of the function as is.
+
+You should now have something like:
+```python
+class OSRSWoodcutter(Bot):
+   def __init__(self):
+      title = "Woodcutter"
+      description = ("This bot will chop tagged trees until the inventory is full, then drop the logs.")
+      super().__init__(title=title, description=description)
+      self.running_time = 0
+      self.multi_select_example = None
+      self.menu_example = None
+```
+
+For now, we are going to ignore the rest of the functions. We'll come back to them later.
+
+## Connect the Bot to the UI
+Now that we have a new bot class, we need to create an instance of it and connect it to the UI.
+
+1. Add the following line in `./src/model/osrs/__init__.py`. In simple terms, this allows other parts of the program to access the `OSRSWoodcutter` class.
+
+```python
+from .woodcutter import OSRSWoodcutter
+```
+
+2. Open `./src/OSRS Bot COLOR.py`. Near the line-100 mark, you should see the following code:
+
+```python
+      # ----- Old School RuneScape (OSRS) Bots -----
+      self.models["ExampleBot"] = ExampleBot()
+      self.models["ExampleBot"].set_controller(self.controller)
+      self.btn_map["OSRS"].append(self.__create_button("ExampleBot"))
+```
+
+3. Copy these 3 lines and paste them below itself. Change the lines accordingly:
+
+```python
+      self.models["OSRSWoodcutter"] = OSRSWoodcutter()
+      self.models["OSRSWoodcutter"].set_controller(self.controller)
+      self.btn_map["OSRS"].append(self.__create_button("OSRSWoodcutter"))
+```
+
+The first line of code creates an instance of the `OSRSWoodcutter` class (calling the `__init__()` function), adds it to the list of bots for the OSRS category, and creates a button for it on the UI.
+
+4. Save the changes and run `OSRS Bot COLOR.py`. Use the UI to navigate to the OSRS category, and you should see a button for the new Woodcutter bot. Skip the warning, select the Woodcutter bot, and play around with the UI. You should see the title and description you defined earlier. If you open the Options menu, you can see options for each of the additional properties defined in the `__init__()` function. The 2nd and 3rd mandatory functions of a bot are responsible for creating and saving these options.
+
+## Set Up the Main Loop Function
+
+1. Open `./src/model/osrs/woodcutter.py`.
+ 
+The `main_loop()` function is where the bulk of the bot's logic will be. When the "Play" button is pressed on the UI, this is the function that will run.
+
+As you have likely noticed, this function has a large block-commented section. This is a set of instructions explaining the responsibilities we have as bot writers in order to make a proper bot.
+
+Beneath this comment, we have our bot's logic (which is also heavily commented, step-by-step). We're going to be deleting most of this, so before we do, consider giving it a read through first.
+
+2. Within `main_loop()`, delete everything except the few lines shown below. Add any lines that are missing.
+
+```python
+def main_loop(self):
+   '''
+   Leave this giant block-comment as is. We might want to refer to it later.
+   '''
+   # --- RUNTIME PROPERTIES ---
+
+   # --- CLIENT SETUP ---
+
+   # --- MAIN LOOP ---
+   start_time = time.time()
+   end_time = self.running_time * 60
+   while time.time() - start_time < end_time:
+      pass
+   
+   # If the bot reaches here it has completed its running time.
+   self.update_progress(1)
+   self.log_msg("Bot has completed all of its iterations.")
+   self.set_status(BotStatus.STOPPED)
+```
+
+3. Under `# --- RUNTIME PROPERTIES ---`, add the following line:
+
+```python
+self.logs_cut = 0
+```
+
+We'll use this variable to keep track of how many logs we've cut.
+
+4. Under `# --- CLIENT SETUP ---`, add the following lines:
+
+```python
+self.setup_client(window_title="RuneLite",
+                  set_layout_fixed=True,
+                  logout_runelite=True,
+                  collapse_runelite_settings=True)
+```
+
+This function is responsible for setting up the game client window when you press "Play". It takes care of a few things:
+
+- Looks for a window titled "RuneLite" and sets it as the focused window.
+- Changes your display settings to "Fixed" mode.
+- Logs you out of RuneLite so that it does not use your personal plugin configuration.
+- Collapses the plugin panel.
+- Moves the client to the top-left of your screen.
+- Resizes the window.
+
+5. Under `# --- MAIN LOOP ---`, look at the existing code:
+
+```python
+start_time = time.time()
+end_time = self.running_time * 60
+while time.time() - start_time < end_time:
+   pass
+```
+
+This code is responsible for looping the bot for the specified amount of time. The `start_time` variable is set to the current time when the bot starts. The `end_time` variable is set to the number of minutes specified in the UI converted into seconds. The `while` statement will check if `time.time() - start_time` is less than `end_time`. If true, it will execute all the code underneath it, and once that is done, it will check the condition again. If false, it will exit the loop.
+
+This might be confusing, because `time.time()` actually returns the number of seconds since January 1st, 1970. See the images below for a demonstration of how this code is working.
+
+**INSERT TIME PHOTOs HERE**
+
+## Write the Bot's Logic
+
+Now it's time to tell the bot what to do. The best way to do this is to first write out the steps your bot must take in written words, and then translate that into code. This is called "pseudocode".
+
+1. Write pseudocode for your bot under the while loop condition. Here is an example of what it might look like:
+
+```python
+def main_loop(self):
+   '''
+   Large block comment here.
+   '''
+   # --- RUNTIME PROPERTIES ---
+   self.logs_cut = 0
+
+   # --- CLIENT SETUP ---
+   self.setup_client(window_title="RuneLite",
+                     set_layout_fixed=True,
+                     logout_runelite=True,
+                     collapse_runelite_settings=True)
+
+   # --- MAIN LOOP ---
+   start_time = time.time()
+   end_time = self.running_time * 60
+   while time.time() - start_time < end_time:
+      # 1. If inventory is full, drop inventory. Increment logs_cut counter by 28.
+
+      # 2. Locate the nearest tagged tree.
+
+      # 3. Click the tree.
+
+      # 4. Wait a second or two for the player to begin chopping.
+
+      # 5. While the player is chopping the tree, wait.
+
+      # 6. Return to start of the loop.
+   
+   # If the bot reaches here it has completed its running time.
+   self.update_progress(1)
+   self.log_msg("Bot has completed all of its iterations.")
+   self.set_status(BotStatus.STOPPED)
+```
+
