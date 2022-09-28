@@ -18,7 +18,7 @@ If you need help at any point, feel free to ask for help in the [OSBC Discord](h
    1. Create a virtual environment. ```python -m venv env```
       1. If this fails, make sure you have Python installed on your computer and try again. You can download it [here](https://www.python.org/downloads/). In the installation wizard, be sure to select the option to add Python to your PATH (a simple checkbox).
    1. Activate the newly created virtual environment. ```.\env\Scripts\activate```
-   2. Install the depedencies. ```pip install -r requirements.txt```
+   2. Install the dependencies. ```pip install -r requirements.txt```
 4. Open the project folder in your IDE. If you took the VS Code route, this should already be done.
 5. Run `OSRS Bot COLOR.py`.
    1. In VS Code, you can do this by navigating to the `OSRS Bot COLOR.py`  file in the explorer on the left (found in the `./src/` folder), clicking it, then clicking the green `run` button in the top-right corner.
@@ -28,10 +28,10 @@ The program should run, and you should see the user interface. You can close thi
 ## Safety
 It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex.
 
-Consider creating a new account to use for botting. You should do this with a VPN, otherwise your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
+Consider creating a new account to use for botting. You should do this with a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
 
 # Your First Bot
-Now that you have your development environment set up, it's time to write your first bot. This will be very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming (variables, loop basics). If you know that much, you should be able to follow along.
+Now that you have your development environment set up, it's time to write your first bot. This will be a very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming (variables, loop basics). If you know that much, you should be able to follow along.
 
 ## Create the Bot class
 In OSBC, Bots are represented as Python [classes](https://www.w3schools.com/python/python_classes.asp). You can think of a class as a blueprint for an 'object', so we can make many objects from one class. If you aren't familiar with classes and objects, give [this](https://www.learnbyexample.org/python-classes-and-objects/) a quick read (3-minutes). It will make more sense as we move along.
@@ -136,16 +136,16 @@ The first line of code creates an instance of the `OSRSWoodcutter` class (callin
  
 The `main_loop()` function is where the bulk of the bot's logic will be. When the "Play" button is pressed on the UI, this is the function that will run.
 
-As you have likely noticed, this function has a large block-commented section. This is a set of instructions explaining the responsibilities we have as bot writers in order to make a proper bot.
+As you have likely noticed, this function has a large block-commented section. This is a set of instructions explaining the responsibilities we have as bot writers to make a proper bot.
 
-Beneath this comment, we have our bot's logic (which is also heavily commented, step-by-step). We're going to be deleting most of this, so before we do, consider giving it a read through first.
+Beneath this comment, we have our bot's logic (which is also heavily commented, step-by-step). We're going to be deleting most of this, so before we do, consider giving it a read-through first.
 
 2. Within `main_loop()`, delete everything except the few lines shown below. Add any lines that are missing.
 
 ```python
 def main_loop(self):
    '''
-   Leave this giant block-comment as is. We might want to refer to it later.
+   Leave this giant block comment as is. We might want to refer to it later.
    '''
    # --- RUNTIME PROPERTIES ---
 
@@ -202,7 +202,9 @@ This code is responsible for looping the bot for the specified amount of time. T
 
 This might be confusing, because `time.time()` actually returns the number of seconds since January 1st, 1970. See the images below for a demonstration of how this code is working.
 
-**INSERT TIME PHOTOs HERE**
+![time_time()](https://user-images.githubusercontent.com/44652363/192868270-a694e208-9f26-46f5-b0f6-491e0adb060e.png)
+
+![time while loop example](https://user-images.githubusercontent.com/44652363/192868293-0f569e00-adff-4e36-a04c-151c7c51a78e.png)
 
 ## Write the Bot's Logic
 
@@ -254,11 +256,11 @@ Remember when we created the `OSRSWoodcutter` class? We put `(RuneLiteBot)` in b
 
 It's also worth noting the `RuneLiteBot` inherits from `Bot`, found in `./src/model/bot.py`. This class contains the properties and functionality common to *all* bots, no matter if they rely on RuneLite or not. This includes the `self.log_msg()` function, which is used to log messages to the UI, or the `self.set_status()` function, which is used to change the bot's status.
 
-These parent classes make use of *utilities*. Utilities are chunks of code that perform various tasks. For example, the `MouseUtils` utility is responsible for moving the mouse, clicking, trying to do so in a human-like manner. The `Runelite_CV` utility contains a bunch of functions that use computer vision to take screenshots, isolate color, calculate the center of outlines, search for images, etc. The `RuneLiteBot` class takes these complex calculations and wraps them in simple functions that we can use in our bot -- like `self.get_nearest_tag()`.
+These parent classes make use of *utilities*. Utilities are organized chunks of code that perform various complex tasks. For example, the `MouseUtils` utility is responsible for moving the mouse, clicking, and trying to do so in a human-like manner. The `Runelite_CV` utility contains a set of functions that use computer vision to take screenshots, isolate color, calculate the center of outlines, search for images, etc. The `RuneLiteBot` class takes these complex utility functions and wraps them in simpler functions that we can use in our bot -- like `self.get_nearest_tag()`. As a bot writer, you don't need to know all the math behind what makes `get_nearest_tag()` work - you just need to know how to make use of what it produces.
 
-See diagram below for a visual representation of the inheritance and utility relationships.
+See the diagram below for a visual representation of the inheritance and utility relationships.
 
-**INSERT DIAGRAM HERE**
+![Simple Bot Class Diagram](https://user-images.githubusercontent.com/44652363/192869655-31e39bc0-dd69-4a6b-9117-6f202d7284b4.png)
 
 ### Write the Bot's Logic (continued)
 
