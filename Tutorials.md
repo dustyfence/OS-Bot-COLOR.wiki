@@ -31,7 +31,7 @@ It's important to understand that Jagex is actively trying to detect and ban bot
 Consider creating a new account to use for botting. You should do this with a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
 
 # Your First Bot
-Now that you have your development environment set up, it's time to write your first bot. This will be a very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). If you aren't familiar with those, click those links and briefly read through them to get a general idea. It will make more sense as we move along.
+Now that you have your development environment set up, it's time to write your first bot. This will be a simple woodcutting bot that demonstrates the use of color monitoring, tag detection, and optical character recognition. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). If you aren't familiar with those, click those links and briefly read through them to get a general idea. It will make more sense as we move along.
 
 _If you're a complete beginner and find this guide hard to follow, consider watching the [official video tutorials]() on YouTube instead. **(Coming soon)**_
 
@@ -154,9 +154,9 @@ def main_loop(self):
    '''
    Leave this giant block comment as is. We might want to refer to it later.
    '''
-   # --- RUNTIME PROPERTIES ---
-
    # --- CLIENT SETUP ---
+
+   # --- RUNTIME PROPERTIES ---
 
    # --- MAIN LOOP ---
    start_time = time.time()
@@ -170,15 +170,7 @@ def main_loop(self):
    self.set_status(BotStatus.STOPPED)
 ```
 
-3. Under `# --- RUNTIME PROPERTIES ---`, add the following line:
-
-```python
-self.logs_cut = 0
-```
-
-We'll use this variable to keep track of how many logs we've cut.
-
-4. Under `# --- CLIENT SETUP ---`, add the following lines:
+3. Under `# --- CLIENT SETUP ---`, add the following lines:
 
 ```python
 self.setup_client(window_title="RuneLite",
@@ -195,6 +187,14 @@ This function is responsible for setting up the game client window when you pres
 - Collapses the plugin panel.
 - Moves the client to the top-left of your screen.
 - Resizes the window.
+
+4. Under `# --- RUNTIME PROPERTIES ---`, add the following line:
+
+```python
+self.logs_cut = 0
+```
+
+We'll use this variable to keep track of how many logs we've cut.
 
 5. Under `# --- MAIN LOOP ---`, look at the existing code:
 
@@ -224,14 +224,14 @@ def main_loop(self):
    '''
    Large block comment here.
    '''
-   # --- RUNTIME PROPERTIES ---
-   self.logs_cut = 0
-
    # --- CLIENT SETUP ---
    self.setup_client(window_title="RuneLite",
                      set_layout_fixed=True,
                      logout_runelite=True,
                      collapse_runelite_settings=True)
+
+   # --- RUNTIME PROPERTIES ---
+   self.logs_cut = 0
 
    # --- MAIN LOOP ---
    start_time = time.time()
@@ -243,11 +243,9 @@ def main_loop(self):
 
       # 3. Click the tree.
 
-      # 4. Wait a second or two for the player to begin chopping.
+      # 4. While the player is chopping the tree, wait.
 
-      # 5. While the player is chopping the tree, wait.
-
-      # 6. Return to start of the loop.
+      # 5. Return to start of the loop.
    
    # If the bot reaches here it has completed its running time.
    self.update_progress(1)
@@ -269,5 +267,295 @@ See the diagram below for a visual representation of the inheritance and utility
 
 ![Simple Bot Class Diagram](https://user-images.githubusercontent.com/44652363/192869655-31e39bc0-dd69-4a6b-9117-6f202d7284b4.png)
 
-### Write the Bot's Logic (continued)
+### Checking if the inventory is full
 
+The first thing the bot should do when it enters its loop is check if the inventory is full. How will it know? Well, we can check if there is an item in the last inventory slot. If there *is*, we can assume the inventory is full and proceed to drop it.
+
+When the bot starts and finishes setting up the client, we should record the color of the last inventory slot. This is the color of the slot when it is empty.
+
+1. Make sure the Inventory tab is selected. We'll include this in the `# --- CLIENT SETUP ---` section. Use the mouse utility to click the Inventory tab. Luckily, the coordinates of the Inventory tab button are already defined in `RuneLiteBot` as `cp_inventory`.
+
+```python
+def main_loop2(self):
+   # --- CLIENT SETUP ---
+   self.setup_client(window_title="RuneLite",
+                     set_layout_fixed=True,
+                     logout_runelite=True,
+                     collapse_runelite_settings=True)
+   
+   self.mouse.click(self.cp_inventory)  # Click the inventory tab
+```
+
+2. Now we can record the color of the last inventory slot. Add the following lines to the `# --- RUNTIME PROPERTIES ---` section.
+
+```python
+# --- RUNTIME PROPERTIES ---
+self.logs_cut = 0
+last_inventory_slot = self.inventory_slots[6][3]
+last_slot_color_empty = pag.pixel(last_inventory_slot.x, last_inventory_slot.y)
+```
+
+`self.inventory_slots` is exactly what it sounds like. It is a list of the center pixel of each inv slot. The square brackets after `self.inventory_slots` are used to access a specific element in the list. `[6][3]` means *"get me the slot in the last row, and the last column"*.
+   
+**INSERT IMAGE**
+
+`pag.pixel()` is a function from the `pyautogui` library. It takes the x and y coordinates of a pixel and returns the color of that pixel. We can use this to record the color of the last inventory slot when it is empty.
+
+3. Make sure to import the `pyautogui` library at the top of the file:
+
+```python
+# Add this to top of file
+import pyautogui as pag
+```
+
+4. Add code to check if the inventory is full. If the current color of the last inventory slot is not the same as the empty color, there must be an item there. Therefore, drop inventory.
+
+```python
+# --- MAIN LOOP ---
+start_time = time.time()
+end_time = self.running_time * 60
+while time.time() - start_time < end_time:
+   # 1. If inventory is full, drop inventory. Increment logs_cut counter by 28.
+   if pag.pixel(last_inv_slot.x, last_inv_slot.y) != last_slot_color_empty:
+      self.drop_inventory()
+      self.logs_cut += 28
+      self.log_msg(f"Logs cut: {self.logs_cut}")
+      time.sleep(1)  # Wait 1 second after dropping before continuing
+```
+
+We're going to increment the `logs_cut` counter by 28 because the inventory can hold 28 logs at a time. This is a simple way to keep track of how many logs we've cut. We also use `self.log_msg()` to send the number of logs cut to the UI. There are more robust ways of doing this, but this is a simple way to get the job done for now.
+
+### Locating the nearest tagged tree
+
+Now we need to locate the nearest tagged tree. We can use the `get_nearest_tag()` function for this. All we need to do is tell it what color to look for. When we replaced the RuneLite settings file, this changed Object Markers to be pink. This color is already defined in `RuneLiteBot` as `TAG.PINK`.
+
+1. Add code for the second step of the while loop:
+
+```python    
+   # 2. Locate the nearest tagged tree.
+   tree = self.get_nearest_tag(self.TAG_PINK)
+   if tree is None:
+      time.sleep(1)
+      continue
+```
+
+If a tagged tree is found, the variable `tree` will contain the center pixel of the tree represented as a `Point` (a [tuple](https://www.w3schools.com/python/python_tuples.asp) with x and y coordinates). If no tagged tree is found, `tree` will be `None`. If that's the case, we'll just wait one second and return to the top of the loop and try again.
+
+### Click the tree
+
+1. Add code to move the mouse to the tree and click.
+
+```python
+   # 3. Click the tree.
+   self.mouse.move_to(tree)
+   self.mouse.click()
+   self.log_msg("Clicking tree...")  # tell the UI you clicked the tree
+   time.sleep(3)  # wait 3 seconds for player to start chopping
+```
+
+1. Hover your cursor over the `move_to(tree)` function call. This will show you all of the options you can provide this function. We can tell the bot to move the cursor for a certain duration, add variance to the destination, and more. If you leave it as is, it will use default values for each.
+   1. Let's add a bit of variation to make the bot look more human. Change to the following:
+
+```python
+   # 3. Click the tree.
+   self.mouse.move_to(point=tree,
+                      duration=0.3,
+                      destination_variance=3,
+                      time_variance=0.001,
+                      tween='rand')
+   self.mouse.click()
+   time.sleep(3)
+   self.log_msg("Clicking tree...")
+```
+
+### Wait until player is done chopping
+
+One way to determine if the player is done chopping is to use *optical character recognition* (OCR). `RuneLiteBot` has a function called `is_player_doing_action()` that will check the Information panel in the top-left of the game client for text relating to a task we are doing.
+
+1. Tell your bot to check if "Woodcutting" is in the Information panel. This will return false if the word "Not" is detected.
+
+```python
+   # 4. While the player is chopping the tree, wait.
+   timer = 0
+   while self.is_player_doing_action("Woodcutting"):
+      if timer % 5 == 0:  # every 5 seconds, let UI know we are still chopping
+         self.log_msg("Chopping tree...")
+      time.sleep(2)  # wait 2 seconds
+      timer += 2  # increment timer by 2 seconds
+   self.log_msg("Idle...")
+```
+
+We've added some additional code here to provide more information to the user. Every 5 seconds, we'll tell the UI that we are still chopping. Once the player is done chopping, we'll tell the UI that we are idle.
+
+## Polishing the Bot
+
+Before we begin testing, we should refer back to the large block comment instructions at the top of `main_loop()` to ensure our bot is ready to go. We should improve the following:
+
+- Checking for status changes
+- Updating the progress for the UI
+
+(**NOTE: We are working on a solution that doesn't force developers to do this.**)
+
+Status checking is important. When the user presses "Play", "Pause", or "Stop" on the UI, this changes the bot's `status` property. Therefore, for our bot to react, we should be checking for changes in this variable frequently. Luckily, it's simple to do.
+
+1. Add the boilerplate status-checking code throughout the bot loop. We don't have to do anything else.
+
+```python
+if not self.status_check_passed():
+   return
+```
+
+2. Add code to update the progress bar.
+   
+```python
+self.update_progress((time.time() - start_time) / end_time)
+```
+
+Your loop should now look something like this:
+
+```python
+# --- MAIN LOOP ---
+start_time = time.time()
+end_time = self.running_time * 60
+while time.time() - start_time < end_time:
+
+   if not self.status_check_passed():  # !!! ADDED !!!
+      return
+
+   # 1. If inventory is full, drop inventory. Increment logs_cut counter by 28.
+   if pag.pixel(last_inv_slot.x, last_inv_slot.y) != last_slot_color_empty:
+      self.drop_inventory()
+      time.sleep(1)
+   
+   self.update_progress((time.time() - start_time) / end_time)  # !!! ADDED !!!
+
+   if not self.status_check_passed():  # !!! ADDED !!!
+      return
+
+   # 2. Locate the nearest tagged tree.
+   tree = self.get_nearest_tag(self.TAG_PINK)
+   if tree is None:
+      time.sleep(1)
+      continue
+
+   # 3. Click the tree.
+   self.mouse.move_to(point=tree,
+                      duration=0.3,
+                      destination_variance=3,
+                      time_variance=0.001,
+                      tween='rand')
+   self.mouse.click()
+   time.sleep(3)
+
+   if not self.status_check_passed():  # !!! ADDED !!!
+      return
+
+   # 4. While the player is chopping the tree, wait.
+   timer = 0
+   while self.is_player_doing_action("Woodcutting"):
+      if not self.status_check_passed():  # !!! ADDED !!!
+         return
+      self.update_progress((time.time() - start_time) / end_time) # !!! ADDED !!!
+      if timer % 5 == 0:
+         self.log_msg("Chopping tree...")
+      time.sleep(2)
+      timer += 2
+   self.log_msg("Idle...")
+
+   # 5. Return to start of the loop.
+```
+
+## Testing the Bot
+
+1. Verify that your `main_loop()` function looks like this:
+
+```python
+   def main_loop(self):
+      '''You can remove this block comment now if you want.'''
+      # --- CLIENT SETUP ---
+      self.setup_client(window_title="RuneLite",
+                        set_layout_fixed=True,
+                        logout_runelite=True,
+                        collapse_runelite_settings=True)
+      
+      self.mouse.click(self.cp_inventory)  # Click the inventory tab
+
+      # --- RUNTIME PROPERTIES ---
+      self.logs_cut = 0
+      last_inv_slot = self.inventory_slots[-1][-1]
+      last_slot_color_empty = pag.pixel(last_inv_slot.x, last_inv_slot.y)
+
+      # --- MAIN LOOP ---
+      start_time = time.time()
+      end_time = self.running_time * 60
+      while time.time() - start_time < end_time:
+
+         if not self.status_check_passed():
+            return
+
+         # 1. If inventory is full, drop inventory. Increment logs_cut counter by 28.
+         if pag.pixel(last_inv_slot.x, last_inv_slot.y) != last_slot_color_empty:
+            self.drop_inventory()
+            time.sleep(1)
+         
+         self.update_progress((time.time() - start_time) / end_time)
+
+         if not self.status_check_passed():
+            return
+
+         # 2. Locate the nearest tagged tree.
+         tree = self.get_nearest_tag(self.TAG_PINK)
+         if tree is None:
+            time.sleep(1)
+            continue
+
+         # 3. Click the tree.
+         self.mouse.move_to(point=tree,
+                            duration=0.3,
+                            destination_variance=3,
+                            time_variance=0.001,
+                            tween='rand')
+         self.mouse.click()
+         time.sleep(3)
+
+         if not self.status_check_passed():
+            return
+
+         # 4. While the player is chopping the tree, wait.
+         timer = 0
+         while self.is_player_doing_action("Woodcutting"):
+            if not self.status_check_passed():
+               return
+            self.update_progress((time.time() - start_time) / end_time)
+            if timer % 5 == 0:  # every 5 seconds, let UI know we are still chopping
+               self.log_msg("Chopping tree...")
+            time.sleep(2)  # wait 2 seconds
+            timer += 2  # increment timer by 2 seconds
+         self.log_msg("Idle...")
+
+         # 5. Return to start of the loop.
+      
+      # If the bot reaches here it has completed its running time.
+      self.update_progress(1)
+      self.log_msg("Bot has completed all of its iterations.")
+      self.set_status(BotStatus.STOPPED)
+```
+
+2. In your editor, open `OSRS Bot COLOR.py` and run the file. You should see the UI pop up.
+3. Click `OSRS` on the game selection dropdown.
+4. Click `Skip` on the RuneLite warning screen (assuming you have replaced the settings in previous steps).
+5. Click the Woodcutter bot in the bot list.
+6. Click the `Options` button to configure the bot. Set a running time of 1 minute.
+   1. Ignore the other options, they are just examples.
+   2. Click Save.
+7. Open RuneLite and log into your account. Remember the safety tips from the beginning of this tutorial.
+8. Equip your axe, empty your inventory, and move between two trees.
+9. Hold `Shift` and right-click the trees, selecting `Mark Object`. The trees should be outlined in pink.
+10. Press "Play" on the OSBC UI. The bot should begin configuring your client and then start chopping trees.
+    1.  Hold the `ESC` key to stop the bot at any time.
+    2.  If your bot is unable to stop or behaving strangely, close the OSBC app (if you do not have control of your mouse, use `Alt + F4` to close the game, or `WIN + D` to minimize all apps).
+    3.  It is the developer's responsibility to ensure that the bot can abort gracefully. Consider adding checks in your loop to halt the bot if it cannot detect a tree for a certain amount of time.
+
+If you are having trouble, please reach out in the [OSBC Discord](https://discord.gg/Znks7Smya4), or [create an issue on GitHub](https://github.com/kelltom/OSRS-Bot-COLOR/issues/new/choose).
+
+**Headings to add: Options Menu Config, Testing Without UI**
