@@ -562,4 +562,8 @@ If your bot is not dropping items correctly, make sure to enable `Shift-click dr
 
 If you are having trouble, please reach out in the [OSBC Discord](https://discord.gg/Znks7Smya4), or [create an issue on GitHub](https://github.com/kelltom/OSRS-Bot-COLOR/issues/new/choose).
 
-**Headings to add: Options Menu Config, Testing Without UI**
+Download the complete `woodcutter.py` file [here](https://anonymfile.com/9AYP/woodcutter.py)
+
+-------
+
+**Sections to add: Options Menu Config, Testing Without UI**
