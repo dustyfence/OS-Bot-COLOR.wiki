@@ -31,16 +31,18 @@ It's important to understand that Jagex is actively trying to detect and ban bot
 Consider creating a new account to use for botting. You should do this with a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
 
 # Your First Bot
-Now that you have your development environment set up, it's time to write your first bot. This will be a very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming (variables, loop basics). If you know that much, you should be able to follow along.
+Now that you have your development environment set up, it's time to write your first bot. This will be a very simple woodcutting bot. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). If you aren't familiar with those, click those links and briefly read through them to get a general idea. It will make more sense as we move along.
+
+_If you're a complete beginner and find this guide hard to follow, consider watching the [official video tutorials]() on YouTube instead. **(Coming soon)**_
 
 ## Create the Bot class
-In OSBC, Bots are represented as Python [classes](https://www.w3schools.com/python/python_classes.asp). You can think of a class as a blueprint for an 'object', so we can make many objects from one class. If you aren't familiar with classes and objects, give [this](https://www.learnbyexample.org/python-classes-and-objects/) a quick read (3-minutes). It will make more sense as we move along.
+In OSBC, Bots are represented as classes. You can think of a class as a _blueprint_. We are making a blueprint for our bot; one that explains how the bot should appear to the user, what options the bot has, and what it should do when the user presses "Play". _If you need a more detailed refresher on classes and objects, give [this](https://www.learnbyexample.org/python-classes-and-objects/) a quick read (3-minutes)._
 
-1. Navigate to `./src/model/osrs/`.
+1. In your editor, navigate to `./src/model/osrs/`.
 2. Create a new file here called `woodcutter.py`.
 3. In the same folder, click the `example_bot.py` file, copy all of its contents (CTRL + A) and paste them into the `woodcutter.py` file.
 
-The `ExampleBot` class is the simplest template for a bot. All bots have 2 mandatory properties, and 4 mandatory functions/methods:
+The `ExampleBot` class is the simplest template for a bot. Copying its contents gives us a place to start with our custom bot. All bots have 2 mandatory properties, and 4 mandatory functions/methods:
 
 *Your code will look different, this is simplified for demonstration.*
 ```python
@@ -80,10 +82,10 @@ class OSRSWoodcutter(RuneLiteBot):
 ```
 
 ## Modify the Init Function
-The first function is called the *constructor*. This chunk of code is executed when we want to create an object for this bot - remember, a class is just a blueprint, and the `__init__()` function 'constructs' that blueprint into something we can actually use. It is inside this function that we define the properties of our bot.
+The first function is called the *constructor*. This chunk of code is executed when we want to create an _object_ for this bot; the `__init__()` function 'constructs' this blueprint into something we can actually use. It is inside this function that we define the properties/options of our bot.
 
-1. Change the title to "Woodcutter".
-2. Change the description to "This bot will chop tagged trees until the inventory is full, then drop the logs."
+1. Change the value of the `title` variable to "Woodcutter".
+2. Change the value of the `description` variable to "This bot will chop tagged trees until the inventory is full, then drop the logs."
 3. Leave the rest of the function as is.
 
 You should now have something like:
@@ -93,9 +95,9 @@ class OSRSWoodcutter(Bot):
       title = "Woodcutter"
       description = ("This bot will chop tagged trees until the inventory is full, then drop the logs.")
       super().__init__(title=title, description=description)
-      self.running_time = 0
-      self.multi_select_example = None
-      self.menu_example = None
+      self.running_time = 0  # <-- this is a property
+      self.multi_select_example = None  # example
+      self.menu_example = None  # example
 ```
 
 For now, we are going to ignore the rest of the functions. We'll come back to them later.
@@ -103,13 +105,13 @@ For now, we are going to ignore the rest of the functions. We'll come back to th
 ## Connect the Bot to the UI
 Now that we have a new bot class, we need to create an instance of it and connect it to the UI.
 
-1. Add the following line in `./src/model/osrs/__init__.py`. In simple terms, this allows other parts of the program to access the `OSRSWoodcutter` class.
+1. Open `./src/model/osrs/__init__.py` in your editor and add the line below. In simple terms, this allows other parts of the program to access the `OSRSWoodcutter` class.
 
 ```python
 from .woodcutter import OSRSWoodcutter
 ```
 
-2. Open `./src/OSRS Bot COLOR.py`. Near the line-100 mark, you should see the following code:
+2. Open `./src/OSRS Bot COLOR.py` in your editor. Near the line-100 mark, you should see the following code:
 
 ```python
       # ----- Old School RuneScape (OSRS) Bots -----
@@ -126,13 +128,18 @@ from .woodcutter import OSRSWoodcutter
       self.btn_map["OSRS"].append(self.__create_button("OSRSWoodcutter"))
 ```
 
-The first line of code creates an instance of the `OSRSWoodcutter` class (calling the `__init__()` function), adds it to the list of bots for the OSRS category, and creates a button for it on the UI.
+The first line of code creates an instance of our `OSRSWoodcutter` class (which calls its `__init__()` function), adds it to the master-list of bots. The second line allows the bot to communicate with the UI and vice-versa. The third line creates a button for the bot in the UI's OSRS category. This is boilerplate code, and will be the same for every bot you create.
 
-4. Save the changes and run `OSRS Bot COLOR.py`. Use the UI to navigate to the OSRS category, and you should see a button for the new Woodcutter bot. Skip the warning, select the Woodcutter bot, and play around with the UI. You should see the title and description you defined earlier. If you open the Options menu, you can see options for each of the additional properties defined in the `__init__()` function. The 2nd and 3rd mandatory functions of a bot are responsible for creating and saving these options.
+4. Save the changes and run `OSRS Bot COLOR.py` by clicking the green "Play" button at the top of your editor. Use the UI to navigate to the OSRS category, and you should see a button for the new Woodcutter bot. This button is disabled until you address the RuneLite warning:
+   1. Click the `Replace Settings` button.
+   2. Navigate to your RuneLite config folder, typically in `C:\Users\YOUR_USERNAME\.runelite\`.
+   3. Double-click the `settings.properties` file to replace your RuneLite plugin settings with OSBC's settings. If you want to save your existing settings, save a copy of `settings.properties` before replacing it.
+5. Select the Woodcutter bot button and play around with the UI. You should see the title and description you defined earlier. If you open the Options menu, you can see options for each of the additional properties defined in the `__init__()` function. The 2nd and 3rd mandatory functions of a bot are responsible for creating and saving these options - we'll do that later.
+6. Close OSBC for now.
 
 ## Set Up the Main Loop Function
 
-1. Open `./src/model/osrs/woodcutter.py`.
+1. Open `./src/model/osrs/woodcutter.py` in your editor.
  
 The `main_loop()` function is where the bulk of the bot's logic will be. When the "Play" button is pressed on the UI, this is the function that will run.
 
@@ -140,7 +147,7 @@ As you have likely noticed, this function has a large block-commented section. T
 
 Beneath this comment, we have our bot's logic (which is also heavily commented, step-by-step). We're going to be deleting most of this, so before we do, consider giving it a read-through first.
 
-2. Within `main_loop()`, delete everything except the few lines shown below. Add any lines that are missing.
+2. Within `main_loop()` function, delete everything except the few lines shown below. Add any lines that are missing.
 
 ```python
 def main_loop(self):
@@ -198,9 +205,9 @@ while time.time() - start_time < end_time:
    pass
 ```
 
-This code is responsible for looping the bot for the specified amount of time. The `start_time` variable is set to the current time when the bot starts. The `end_time` variable is set to the number of minutes specified in the UI converted into seconds. The `while` statement will check if `time.time() - start_time` is less than `end_time`. If true, it will execute all the code underneath it, and once that is done, it will check the condition again. If false, it will exit the loop.
+This code is responsible for looping the bot for the specified amount of time. This is also boilerplate code (I.e., it's the same for most bots, and you won't need to change it). When the user chooses how long the bot should run for (using the Options menu), the `self.running_time` property is updated with the user's choice in minutes. This code uses that property to determine how long the bot should run for. All you need to know is that the code beneath this while-loop will keep looping over and over until the bot has run for `{running_time}` minutes.
 
-This might be confusing, because `time.time()` actually returns the number of seconds since January 1st, 1970. See the images below for a demonstration of how this code is working.
+This might be confusing, because `time.time()` actually returns the number of seconds since *January 1st, 1970*. See the images below for a demonstration of how this code is working.
 
 ![time_time()](https://user-images.githubusercontent.com/44652363/192868270-a694e208-9f26-46f5-b0f6-491e0adb060e.png)
 
@@ -252,11 +259,11 @@ def main_loop(self):
 
 Translating this into code is where things get tricky. OSBC has many utilities and built-in functions to get the job done.
 
-Remember when we created the `OSRSWoodcutter` class? We put `(RuneLiteBot)` in brackets after the name. This means that `OSRSWoodcutter` inherits all of the functions and properties of the `RuneLiteBot` class found in `./src/model/runelite_bot.py`. This is why we can call `self.setup_client()` in our `main_loop()` function. `setup_client()` is a function defined in `RuneLiteBot`, and since `OSRSWoodcutter` inherits from `RuneLiteBot`, it can use that function. Go read through that file to see what other functions are available. For woodcutting, we are going to make use of the `get_nearest_tag()` function.
+Remember when we created the `OSRSWoodcutter` class? We put `(RuneLiteBot)` in brackets after the name. This means that `OSRSWoodcutter` inherits all of the functions and properties of the `RuneLiteBot` class found in `./src/model/runelite_bot.py`. This is why we can call `self.setup_client()` in our `main_loop()` function. `setup_client()` is a function defined in `RuneLiteBot`, and since `OSRSWoodcutter` inherits from `RuneLiteBot`, it can use that function. Using the keyword `self` is similar to saying, *"the following function is defined somewhere in my object, either in this class, or my parent classes"* -- without it, Python won't know where to look for that function. Go read through that file to see what other functions are available. For woodcutting, we are going to make use of the `get_nearest_tag()` function, as well as `drop_inventory()`, and possibly more.
 
 It's also worth noting the `RuneLiteBot` inherits from `Bot`, found in `./src/model/bot.py`. This class contains the properties and functionality common to *all* bots, no matter if they rely on RuneLite or not. This includes the `self.log_msg()` function, which is used to log messages to the UI, or the `self.set_status()` function, which is used to change the bot's status.
 
-These parent classes make use of *utilities*. Utilities are organized chunks of code that perform various complex tasks. For example, the `MouseUtils` utility is responsible for moving the mouse, clicking, and trying to do so in a human-like manner. The `Runelite_CV` utility contains a set of functions that use computer vision to take screenshots, isolate color, calculate the center of outlines, search for images, etc. The `RuneLiteBot` class takes these complex utility functions and wraps them in simpler functions that we can use in our bot -- like `self.get_nearest_tag()`. As a bot writer, you don't need to know all the math behind what makes `get_nearest_tag()` work - you just need to know how to make use of what it produces.
+These parent classes make use of *utilities*. Utilities are organized chunks of code that perform various complex tasks. For example, the `MouseUtils` utility is responsible for moving the mouse, clicking, and trying to do so in a human-like manner. The `Runelite_CV` utility contains a set of functions that use computer vision to take screenshots, isolate color, calculate the center of outlines, search for images, etc. The `RuneLiteBot` class takes these complex utility functions and *uses their results* to simplify repetative tasks -- like `self.get_nearest_tag()`. As a bot writer, you don't need to know all the math behind what makes `get_nearest_tag()` work - you just need to know how to make use of what it produces.
 
 See the diagram below for a visual representation of the inheritance and utility relationships.
 
