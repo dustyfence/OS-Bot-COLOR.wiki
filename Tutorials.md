@@ -283,7 +283,8 @@ def main_loop2(self):
                      logout_runelite=True,
                      collapse_runelite_settings=True)
    
-   self.mouse.click(self.cp_inventory)  # Click the inventory tab
+   self.mouse.move_to(self.cp_inventory)
+   self.mouse.click()
 ```
 
 2. Now we can record the color of the last inventory slot. Add the following lines to the `# --- RUNTIME PROPERTIES ---` section.
@@ -478,7 +479,8 @@ while time.time() - start_time < end_time:
                         logout_runelite=True,
                         collapse_runelite_settings=True)
       
-      self.mouse.click(self.cp_inventory)  # Click the inventory tab
+      self.mouse.move_to(self.cp_inventory)
+      self.mouse.click()
 
       # --- RUNTIME PROPERTIES ---
       self.logs_cut = 0
