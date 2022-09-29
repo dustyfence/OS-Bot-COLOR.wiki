@@ -558,6 +558,8 @@ while time.time() - start_time < end_time:
     2.  If your bot is unable to stop or behaving strangely, close the OSBC app (if you do not have control of your mouse, use `Alt + F4` to close the game, or `WIN + D` to minimize all apps).
     3.  It is the developer's responsibility to ensure that the bot can abort gracefully. Consider adding checks in your loop to halt the bot if it cannot detect a tree for a certain amount of time.
 
+If your bot is not dropping items correctly, make sure to enable `Shift-click drop` in the game's settings. This is no longer a RuneLite feature, so OSBC cannot edit it automatically.
+
 If you are having trouble, please reach out in the [OSBC Discord](https://discord.gg/Znks7Smya4), or [create an issue on GitHub](https://github.com/kelltom/OSRS-Bot-COLOR/issues/new/choose).
 
 **Headings to add: Options Menu Config, Testing Without UI**
