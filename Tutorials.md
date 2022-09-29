@@ -298,7 +298,7 @@ last_slot_color_empty = pag.pixel(last_inventory_slot.x, last_inventory_slot.y)
 
 `self.inventory_slots` is exactly what it sounds like. It is a list of the center pixel of each inv slot. The square brackets after `self.inventory_slots` are used to access a specific element in the list. `[6][3]` means *"get me the slot in the last row, and the last column"*.
    
-**INSERT IMAGE**
+![inventory slots](https://user-images.githubusercontent.com/44652363/193130766-d8134109-a815-4e5f-89d1-eacf97e8875a.png)
 
 `pag.pixel()` is a function from the `pyautogui` library. It takes the x and y coordinates of a pixel and returns the color of that pixel. We can use this to record the color of the last inventory slot when it is empty.
 
@@ -550,9 +550,9 @@ while time.time() - start_time < end_time:
 6. Click the `Options` button to configure the bot. Set a running time of 1 minute.
    1. Ignore the other options, they are just examples.
    2. Click Save.
-7. Open RuneLite and log into your account. Remember the safety tips from the beginning of this tutorial.
-8. Equip your axe, empty your inventory, and move between two trees.
-9. Hold `Shift` and right-click the trees, selecting `Mark Object`. The trees should be outlined in pink.
+7. Open RuneLite and log into your OSRS account. Remember the safety tips from the beginning of this tutorial.
+8. Equip your axe, empty your inventory, and move between multiple trees.
+9. Hold `Shift` and right-click the trees, selecting `Mark object` on each. The trees should be outlined in pink.
 10. Press "Play" on the OSBC UI. The bot should begin configuring your client and then start chopping trees.
     1.  Hold the `ESC` key to stop the bot at any time.
     2.  If your bot is unable to stop or behaving strangely, close the OSBC app (if you do not have control of your mouse, use `Alt + F4` to close the game, or `WIN + D` to minimize all apps).
