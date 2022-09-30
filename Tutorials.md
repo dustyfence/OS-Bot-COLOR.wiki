@@ -28,7 +28,7 @@ The program should run, and you should see the user interface. You can close thi
 ## Safety
 It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex.
 
-Consider creating a new account to use for botting. You should do this with a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
+Consider creating a new OSRS account for botting. You should do this while using a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, you can try a free product like [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not very reliable. If you are serious about botting, I'd recommend purchasing a more reputable VPN service.
 
 # Your First Bot
 Now that you have your development environment set up, it's time to write your first bot. This will be a simple woodcutting bot that demonstrates the use of color monitoring, tag detection, and optical character recognition. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming as mentioned at the top of this page.
