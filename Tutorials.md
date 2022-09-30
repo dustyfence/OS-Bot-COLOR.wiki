@@ -1,10 +1,10 @@
 # Getting Started
 
-This tutorial will walk you through the basics of creating your first OSBC bot. While not required, it is helpful to understand the basics of object-oriented programming (classes, objects, methods, etc.). If you are not familiar with these concepts, just do your best to follow along with the tutorials and you will eventually get the hang of it.
+This tutorial will walk you through the basics of creating your first OSBC bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). If you are not familiar with these concepts, click those links and briefly read through them to get a general idea, and do your best to follow along with the tutorial below.
 
-Alternatively, consider watching the official video tutorials on YouTube for a more detailed explanation of the concepts as they are introduced. **(Coming soon)**
+_If you're a complete beginner and find this guide hard to follow, consider watching the [official video tutorials]() on YouTube instead. **(Coming soon)**_
 
-Before beginning, please consider reading the [Design](Design.md) document to get a better understanding of the overall design of OSBC.
+Before beginning, please consider reading the [Design](Design.md) document to better understand the overall design of OSBC.
 
 If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/Znks7Smya4).
 
@@ -31,9 +31,7 @@ It's important to understand that Jagex is actively trying to detect and ban bot
 Consider creating a new account to use for botting. You should do this with a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, consider using [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not reliable. If you are serious about botting, consider purchasing a more reputable VPN service. If you're *very* serious about botting, consider using a virtual machine.
 
 # Your First Bot
-Now that you have your development environment set up, it's time to write your first bot. This will be a simple woodcutting bot that demonstrates the use of color monitoring, tag detection, and optical character recognition. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). If you aren't familiar with those, click those links and briefly read through them to get a general idea. It will make more sense as we move along.
-
-_If you're a complete beginner and find this guide hard to follow, consider watching the [official video tutorials]() on YouTube instead. **(Coming soon)**_
+Now that you have your development environment set up, it's time to write your first bot. This will be a simple woodcutting bot that demonstrates the use of color monitoring, tag detection, and optical character recognition. It will walk to the nearest tree, chop it down, repeat, then drop the logs when the inventory is full. This tutorial assumes you understand the *very basics* of programming as mentioned at the top of this page.
 
 ## Create the Bot class
 In OSBC, Bots are represented as classes. You can think of a class as a _blueprint_. We are making a blueprint for our bot; one that explains how the bot should appear to the user, what options the bot has, and what it should do when the user presses "Play". _If you need a more detailed refresher on classes and objects, give [this](https://www.learnbyexample.org/python-classes-and-objects/) a quick read (3-minutes)._
