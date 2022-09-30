@@ -4,7 +4,7 @@ This tutorial will walk you through the basics of creating your first OSBC bot. 
 
 _If you're a complete beginner and find this guide hard to follow, consider watching the [official video tutorials]() on YouTube instead. **(Coming soon)**_
 
-Before beginning, please consider reading the [Design](Design.md) document to better understand the overall design of OSBC.
+Before beginning, please read the [Design](Design.md) document to better understand the architecture of OSBC.
 
 If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/Znks7Smya4).
 
