@@ -88,7 +88,7 @@ The first function is called the *constructor*. This chunk of code is executed w
 
 You should now have something like:
 ```python
-class OSRSWoodcutter(Bot):
+class OSRSWoodcutter(RuneLiteBot):
    def __init__(self):
       title = "Woodcutter"
       description = ("This bot will chop tagged trees until the inventory is full, then drop the logs.")
