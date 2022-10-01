@@ -363,8 +363,8 @@ If a tagged tree is found, the variable `tree` will contain the center pixel of 
                       time_variance=0.001,
                       tween='rand')
    self.mouse.click()
-   time.sleep(3)
    self.log_msg("Clicking tree...")
+   time.sleep(3)
 ```
 
 ### Wait until player is done chopping
@@ -444,6 +444,7 @@ while time.time() - start_time < end_time:
                       time_variance=0.001,
                       tween='rand')
    self.mouse.click()
+   self.log_msg("Clicking tree...")
    time.sleep(3)
 
    if not self.status_check_passed():  # !!! ADDED !!!
@@ -516,6 +517,7 @@ while time.time() - start_time < end_time:
                             time_variance=0.001,
                             tween='rand')
          self.mouse.click()
+         self.log_msg("Clicking tree...")
          time.sleep(3)
 
          if not self.status_check_passed():
