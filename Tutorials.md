@@ -352,7 +352,7 @@ If a tagged tree is found, the variable `tree` will contain the center pixel of 
    time.sleep(3)  # wait 3 seconds for player to start chopping
 ```
 
-1. Hover your cursor over the `move_to(tree)` function call. This will show you all of the options you can provide this function. We can tell the bot to move the cursor for a certain duration, add variance to the destination, and more. If you leave it as is, it will use default values for each.
+2. Hover your cursor over the `move_to(tree)` function call. This will show you all of the options you can provide this function. We can tell the bot to move the cursor for a certain duration, add variance to the destination, and more. If you leave it as is, it will use default values for each.
    1. Let's add a bit of variation to make the bot look more human. Change to the following:
 
 ```python
