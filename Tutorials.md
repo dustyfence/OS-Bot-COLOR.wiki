@@ -424,7 +424,9 @@ while time.time() - start_time < end_time:
    # 1. If inventory is full, drop inventory. Increment logs_cut counter by 28.
    if pag.pixel(last_inv_slot.x, last_inv_slot.y) != last_slot_color_empty:
       self.drop_inventory()
-      time.sleep(1)
+      self.logs_cut += 28
+      self.log_msg(f"Logs cut: {self.logs_cut}")
+      time.sleep(1)  # Wait 1 second after dropping before continuing
    
    self.update_progress((time.time() - start_time) / end_time)  # !!! ADDED !!!
 
@@ -497,7 +499,9 @@ while time.time() - start_time < end_time:
          # 1. If inventory is full, drop inventory. Increment logs_cut counter by 28.
          if pag.pixel(last_inv_slot.x, last_inv_slot.y) != last_slot_color_empty:
             self.drop_inventory()
-            time.sleep(1)
+            self.logs_cut += 28
+            self.log_msg(f"Logs cut: {self.logs_cut}")
+            time.sleep(1)  # Wait 1 second after dropping before continuing
          
          self.update_progress((time.time() - start_time) / end_time)
 
