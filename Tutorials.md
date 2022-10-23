@@ -186,6 +186,8 @@ This function is responsible for setting up the game client window when you pres
 - Moves the client to the top-left of your screen.
 - Resizes the window.
 
+If you were using this function to set up an RSPS client, you'd replace "RuneLite" with the name of your RSPS client window.
+
 4. Under `# --- RUNTIME PROPERTIES ---`, add the following line:
 
 ```python
