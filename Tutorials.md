@@ -292,8 +292,8 @@ def main_loop(self):
 ```python
 # --- RUNTIME PROPERTIES ---
 self.logs_cut = 0
-last_inventory_slot = self.inventory_slots[6][3]
-last_slot_color_empty = pag.pixel(last_inventory_slot.x, last_inventory_slot.y)
+last_inv_slot = self.inventory_slots[6][3]
+last_slot_color_empty = pag.pixel(last_inv_slot.x, last_inv_slot.y)
 ```
 
 `self.inventory_slots` is exactly what it sounds like. It is a list of the center pixel of each inv slot. The square brackets after `self.inventory_slots` are used to access a specific element in the list. `[6][3]` means *"get me the slot in the last row, and the last column"*.
@@ -487,7 +487,7 @@ while time.time() - start_time < end_time:
 
       # --- RUNTIME PROPERTIES ---
       self.logs_cut = 0
-      last_inv_slot = self.inventory_slots[-1][-1]
+      last_inv_slot = self.inventory_slots[-6][-3]
       last_slot_color_empty = pag.pixel(last_inv_slot.x, last_inv_slot.y)
 
       # --- MAIN LOOP ---
