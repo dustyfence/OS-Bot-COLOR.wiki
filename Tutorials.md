@@ -276,7 +276,7 @@ When the bot starts and finishes setting up the client, we should record the col
 1. Make sure the Inventory tab is selected. We'll include this in the `# --- CLIENT SETUP ---` section. Use the mouse utility to click the Inventory tab. Luckily, the coordinates of the Inventory tab button are already defined in `RuneLiteBot` as `cp_inventory`.
 
 ```python
-def main_loop2(self):
+def main_loop(self):
    # --- CLIENT SETUP ---
    self.setup_client(window_title="RuneLite",
                      set_layout_fixed=True,
