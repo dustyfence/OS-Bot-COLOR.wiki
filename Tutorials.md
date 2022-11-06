@@ -16,7 +16,7 @@ If you need help at any point, feel free to ask for help in the [OSBC Discord](h
    3. Click `clone` and select a location to save the repository.
 3. Open the repository folder in a terminal window. If you are using Visual Studio Code, you can do this by running VS Code, clicking `file` in the top-left corner, selecting `open folder`, then selecting the newly cloned `OSRS-Bot-COLOR` folder. Then, select `view` in the top-left menu, then `terminal` to open a terminal window. Type the following commands into the terminal to install the required dependencies:
    1. Create a virtual environment. ```python -m venv env```
-      1. If this fails, make sure you have Python installed on your computer and try again. You can download it [here](https://www.python.org/downloads/). In the installation wizard, be sure to select the option to add Python to your PATH (a simple checkbox).
+      1. If this fails, make sure you have Python installed on your computer and try again. You can download it [here](https://www.python.org/downloads/release/python-3106/). In the installation wizard, be sure to select the option to add Python to your PATH (a simple checkbox).
    1. Activate the newly created virtual environment. ```.\env\Scripts\activate```
    2. Install the dependencies. ```pip install -r requirements.txt```
 4. Open the project folder in your IDE. If you took the VS Code route, this should already be done.
