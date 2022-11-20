@@ -487,7 +487,7 @@ while time.time() - start_time < end_time:
 
       # --- RUNTIME PROPERTIES ---
       self.logs_cut = 0
-      last_inv_slot = self.inventory_slots[-6][-3]
+      last_inv_slot = self.inventory_slots[6][3]
       last_slot_color_empty = pag.pixel(last_inv_slot.x, last_inv_slot.y)
 
       # --- MAIN LOOP ---
