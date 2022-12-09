@@ -1,4 +1,4 @@
-# Creating an Executable
+
 Due to some issues with dependencies, it's not possible to build this project into a *single file* executable, however, a directory-based executable can be made.
 
 1. In the terminal/cmd, navigate to the directory containing the project.
