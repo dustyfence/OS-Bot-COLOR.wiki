@@ -11,7 +11,7 @@ Due to some issues with dependencies, it's not possible to build this project in
 5. Click the *Convert* button.
 6. Navigate to the generated `./output/OSBC` folder, and within that folder you can run the `OSBC.exe` file. You may move this folder to wherever you'd like.
 
-![](images/Creating_an_Executable/auto-py-to-exe-settings.png)
+![auto-py-to-exe-settings](https://user-images.githubusercontent.com/44652363/206811896-e748e29f-1e57-48ca-99e4-525a8ff961b8.png)
 
 *Note: CustomTkinter need to be pointed to in the Additional Files section.
 
