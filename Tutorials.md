@@ -1,4 +1,6 @@
-# Getting Started
+An official tutorial is under construction. Please check back soon.
+
+<!-- # Getting Started
 
 This tutorial will walk you through the basics of creating your first OSBC bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). If you are not familiar with these concepts, click those links and briefly read through them to get a general idea, and do your best to follow along with the tutorial below.
 
@@ -572,4 +574,4 @@ If you are having trouble, please reach out in the [OSBC Discord](https://discor
 
 _Please remember that the project is still young, and developing bots will get easier with time. We are always working on ways to reduce the amount of code required for a good bot._
 
-**Sections to add: Options Menu Config, Testing Without UI**
+**Sections to add: Options Menu Config, Testing Without UI** -->
