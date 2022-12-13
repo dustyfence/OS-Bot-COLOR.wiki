@@ -29,15 +29,13 @@ One special UI component is the Options Builder. This is a utility that builds a
 
 ![Options Menu](https://user-images.githubusercontent.com/44652363/191113216-884fbe8c-1543-4120-bef2-1d97bc678046.png)
 
-**Many of these UI files should remain untouched by developers adding their own bots. It helps to understand how they function, but in practice, developers will only need to perform minor edits in the `OSRS Bot COLOR.py` file and Home Views should they be adding support for a new private server.**
+**Many of these UI files should remain untouched by developers adding their own bots. It helps to understand how they function, but in practice, developers will only need to perform minor edits in the `OSBC.py` file and Home Views should they be adding support for a new private server.**
 
 ## Bot Architecture (Model)
 
 ![OSRS Bot Class Diagram](https://user-images.githubusercontent.com/44652363/191372284-316b577b-6ee2-462b-a5dd-fea998facf0c.png)
 
-Missing Text
-
-### Class Hierarchy
+### Class Hierarchyv
 
 In OSBC, bots are represented in code as classes in order to make them more modular, reusable, and organized. No matter what game a bot is being made for (whether that be OSRS or a private server), they all share common qualities; for example, all bots have a name, a description, a current status, a worker thread, and the ability to start and stop itself. For this reason, OSBC uses an abstract base class, `Bot`, to represent all bots. This class is defined in `bot.py`.
 
@@ -47,14 +45,20 @@ While not necessary, it is wise for each game (OSRS or private server) to have i
 
 ### Utilities
 
-OSBC also contains a number of utility classes that are used by bots. These utilities are decoupled from the bot classes so that they can be reused by other classes in the future. Some utilities include:
-- `bot_cv.py` - Contains functions for performing computer vision on the game client.
-- `runelite_cv.py` - Contains functions for performing computer vision specific to RuneLite features (E.g., RL tag color isolation, contour identification, etc.).
-- `mouse_utils.py` - Contains functions for moving the mouse and clicking on the game client.
+OSBC also contains a number of utilities that are used by bots. Most utilities are decoupled from the bot classes, so they may be imported on a script-by-script basis when they are needed. Some utilities include:
+- `color.py` - Contains a class for representing colors in RGB format, functions for color manipulation in images, and predefined colors that are often found in RuneScape.
+- `debug.py` - Contains functions for debugging and logging.
+- `geometry.py` - Contains data structures for representing points, rectangles, and irregular polygons (outlined RuneLite objects). This allows developers to easily access the coordinates of these objects on screen.
+- `imagesearch.py` - Contains custom functions for locating images on screen.
+- `mouse_utils.py` - Contains functions for moving the mouse and clicking on the game client in a human-like manner.
+- `ocr.py` - Contains custom functions for performing optical character recognition on OSRS fonts.
+- - `options_builder.py` - Contains functions for building a dynamic UI for collecting user input for setting bot options.
+- `random_util.py` - Contains a collection of functions for sophisticated random number generation.
 - `record_mouse.py` - Allows you to record a sequence of clicks and screenshots for each.
-- `options_builder.py` - Contains functions for building a dynamic UI for collecting user input on how a bot should operate.
+- `runelite_cv.py` - Contains functions for performing computer vision specific to RuneLite features (E.g., object detection).
+- `window.py` - Used at runtime for finding the game client window and import UI positions.
 
-Because many of the computer vision functions are generic and verbose, they can be unintuitive to use on their own. It's likely they need to be used in a combined manner in order to arrive at the desired result. Therefore, it's recommended that computer vision function calls be encapsulated in user-intuitive functions. For instance, if I were to write a combat bot for a RuneLite game, we would require this bot to click on blue-outlined NPCs. It is *much wiser* to write a single function within the parent class called `get_nearest_npc()` that makes use of the computer vision utility functions rather than using them *directly* in the bot's code. In other words, if you're isolating colors and finding contours in your bot's main loop using cv utilities, you're probably doing it wrong. Make things easier by writing reusable, self-explanatory functions within parent classes.
+Because many of the computer vision functions are generic and verbose, they can be unintuitive to use on their own. It's likely they need to be used in a combined manner in order to arrive at the desired result. Therefore, it's recommended that computer vision function calls be encapsulated in user-intuitive functions. For instance, if I were to write a combat bot for a RuneLite game, we would require this bot to click on blue-outlined NPCs. It is *much smarter* to write a single function within the bot's parent class called `get_nearest_npc()` that makes use of the computer vision utility functions rather than using them *directly* in the bot's code. In other words, if you're isolating colors and finding contours in your bot's main loop using cv utilities, you're probably doing it wrong. Make things easier by writing reusable, self-explanatory functions within parent classes. See `runelite_bot.py` for examples.
 
 ## Bot Control (Controller)
 
