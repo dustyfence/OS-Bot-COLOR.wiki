@@ -12,10 +12,10 @@ The left side is used for navigation throughout the application, and the right s
 
 ![UI layout](https://user-images.githubusercontent.com/44652363/191113126-552b59a4-7323-49e2-ac0b-ebd9482c591c.png)
 
-OSBC takes a "nearly-single file" approach to UI. This means that the components that make up the UI are divided into multiple files, but all of the files are imported into a single file, `OSRS Bot COLOR.py`. This is done to make it easier to navigate the codebase.
+OSBC takes a "nearly-single file" approach to UI. This means that the components that make up the UI are divided into multiple files, but all of the files are imported into a single file, `OSBC.py`. This is done to make it easier to navigate the codebase.
 
 The UI is divided into the following files:
-- *`OSRS Bot COLOR.py`* - The main file that imports all of the other UI files. The left-side navigation panel is also defined here.
+- *`OSBC.py`* - The main file that imports all of the other UI files. The left-side navigation panel is also defined here.
 - *Home Views* - Views that serve as an introduction to the selected game and allow the user to perform initial client configuration.
 - *`bot_view.py`* - The view that displays the bot's information and controls. It consists of two components:
   - *`info_frame.py`*
@@ -25,7 +25,7 @@ The UI is divided into the following files:
 
 ![Bot View](https://user-images.githubusercontent.com/44652363/191113196-5f57b90c-44b3-447d-a53b-4269421416de.png)
 
-One special UI component is the Options Builder. This is a utility that builds a dynamic window for collecting user input on how a bot should operate. It is defined in `options_builder.py`. It allows for a dynamic UI to be built at runtime.
+One special UI component is the Options Builder. This is a utility that builds a dynamic window for collecting user input on how a bot should operate. It is defined in `./src/utilities/options_builder.py`. It allows for a dynamic UI to be built at runtime.
 
 ![Options Menu](https://user-images.githubusercontent.com/44652363/191113216-884fbe8c-1543-4120-bef2-1d97bc678046.png)
 
@@ -34,6 +34,8 @@ One special UI component is the Options Builder. This is a utility that builds a
 ## Bot Architecture (Model)
 
 ![OSRS Bot Class Diagram](https://user-images.githubusercontent.com/44652363/191372284-316b577b-6ee2-462b-a5dd-fea998facf0c.png)
+
+Missing Text
 
 ### Class Hierarchy
 
