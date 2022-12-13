@@ -35,7 +35,7 @@ One special UI component is the Options Builder. This is a utility that builds a
 
 ![OSRS Bot Class Diagram](https://user-images.githubusercontent.com/44652363/191372284-316b577b-6ee2-462b-a5dd-fea998facf0c.png)
 
-### Class Hierarchyv
+### Class Hierarchy
 
 In OSBC, bots are represented in code as classes in order to make them more modular, reusable, and organized. No matter what game a bot is being made for (whether that be OSRS or a private server), they all share common qualities; for example, all bots have a name, a description, a current status, a worker thread, and the ability to start and stop itself. For this reason, OSBC uses an abstract base class, `Bot`, to represent all bots. This class is defined in `bot.py`.
 
@@ -43,7 +43,7 @@ Additionally, some RuneScape-based games offer RuneLite support, which allows fo
 
 While not necessary, it is wise for each game (OSRS or private server) to have its own base class that inherits from `Bot` or `RuneLiteBot`. This class should define properties and functionality that is specific to that game. For example, the `OSNRBot` (Near Reality RSPS) class inherits from `RuneLiteBot` and defines a function that allows the user to teleport to any location using the game's custom teleport interface - a feature that is unique to this game only. Future bots for this game can be made by inheriting from `OSNRBot` so that they can take advantage of this functionality as well.
 
-### Utilities
+## Utilities
 
 OSBC also contains a number of utilities that are used by bots. Most utilities are decoupled from the bot classes, so they may be imported on a script-by-script basis when they are needed. Some utilities include:
 - `color.py` - Contains a class for representing colors in RGB format, functions for color manipulation in images, and predefined colors that are often found in RuneScape.
