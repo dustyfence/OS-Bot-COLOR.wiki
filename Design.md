@@ -21,7 +21,7 @@ The UI is divided into the following files:
   - *`info_frame.py`*
   - *`output_log_frame.py`*
 
-![Home View](https://user-images.githubusercontent.com/44652363/191113188-34e9130e-80ce-4f4e-9605-9c1704779e9f.png)
+![Home View](https://user-images.githubusercontent.com/44652363/207430338-d9ca2d78-8605-49c4-ab07-4e1c2b60ab56.png)
 
 ![Bot View](https://user-images.githubusercontent.com/44652363/191113196-5f57b90c-44b3-447d-a53b-4269421416de.png)
 
