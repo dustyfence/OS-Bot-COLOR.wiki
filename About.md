@@ -25,27 +25,25 @@ Luckily, OSRS-Bot-COLOR was designed with the cons of color bots in mind. OSBC u
 ### Color Isolation
 For instance, for a combat bot, we can use [NPC Indicators](https://github.com/runelite/runelite/wiki/NPC-Indicators) to tag the NPCs we'd like to attack with the blue outline -- then, our bot can identify each enclosed blue outline and decide which one to click.
 
---TODO: Add cows--
-
---TODO: Add cows_isolated--
+![cows](https://user-images.githubusercontent.com/44652363/207425590-4bf8c046-a951-4a6d-a6f9-fc409223f37b.png)![cows_isolated](https://user-images.githubusercontent.com/44652363/207425621-8366a18b-6cc5-4329-95ad-c15d33c53450.png)
 
 ### Optical Character Recognition
 OSBC has a custom OCR utility that operates extremely quickly on the official RuneScape fontset. This is useful for all OSRS-based games. For example, you can quickly determine if your mouse is hovering over what you want to click.
 
---TODO: Add mouseover--
+![mouseover](https://user-images.githubusercontent.com/44652363/207425834-d70d7df2-3ac3-4349-ba48-e80bf772398a.png)
 
 You can also take advantage of visual RuneLite plugins to extract game state information. The top-left of the game-view is home to plugins that monitor current activity (E.g., Opponent Information, resource harvesting plugins, etc.). You can use OCR to extract this information and use it to make decisions.
 
---TODO: Add fishing info--
+![current_action](https://user-images.githubusercontent.com/44652363/207425859-a1bf1f26-c04c-4c7e-83f0-b9c528778bec.png)![current_action_isolated](https://user-images.githubusercontent.com/44652363/207425869-8b35b165-ba0c-4b4f-8f21-72c71a0a1fbe.png)
 
 It's also useful for checking your HP or prayer points.
 
---TODO: Add HP--
+![pre_extract_text](https://user-images.githubusercontent.com/44652363/207425963-faea2554-d5ac-48ef-8e8e-41af063fc3de.png)![extract_text](https://user-images.githubusercontent.com/44652363/207425969-7fe87572-517b-4fdc-89e6-678dbec29772.png)
 
 ### Image Searching
 OSBC has a custom image searching utility that can be used to find images on the screen. This is useful for all OSRS-based games. This is especially useful for locating UI elements, such as bank buttons, or item sprites in your inventory.
 
---TODO: Add img search--
+![img_search](https://user-images.githubusercontent.com/44652363/207426053-224873b6-20b5-4290-98b0-4018527606ca.png)
 
 ### RuneLite API Integration
 Some RuneLite based games host plugins that expose game data via a local API endpoint. These plugins are legal and easily found on the Plugin Hub. OSBC can use this API to extract accurate game state information *one way*. You can leverage this data to provide a more robust botting experience without the risks associated with modifying the game client's code. See the [API utility folder](src/utilities/api/) for more.
