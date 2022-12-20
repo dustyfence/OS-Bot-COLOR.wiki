@@ -8,7 +8,7 @@
    2. Activate the newly created virtual environment ```.\env\Scripts\activate```
    3. Install the depedencies ```pip install -r requirements.txt```
 5. Run `./src/OSBC.py` *(may need to restart IDE for it to recognize installed dependencies)*
----------
+
 ## <img height=20 src="Images/Tutorials/linux_logo.png"/> Linux
 Please only use Linux if you know what you're doing. OSBC has only been tested in Ubuntu v22.04.
 1. Make sure your GNOME display server is running Xorg. [See here for instructions](https://docs.fedoraproject.org/en-US/quick-docs/configuring-xorg-as-default-gnome-session/).
@@ -23,7 +23,6 @@ Please only use Linux if you know what you're doing. OSBC has only been tested i
    3. Install the dependencies `pip install -r requirements.txt`
 4. Run `./src/OSBC.py`
    1. If you encounter a Tkinter error, run `sudo apt install python3-tk`
----------
 
 <br></br>
 
