@@ -1,3 +1,5 @@
+_Updated to v0.2.3-alpha_
+
 ## Design Pattern
 
 OSBC is designed using the Model-View-Controller (MVC) pattern. This pattern is used to separate the application's logic from its presentation. Models, in this application, refer to *bots* (their properties, functions, etc.). Views refer to the *user interface* (the buttons, text, etc.). Communication between these two layers is handled by a single controller instance.
