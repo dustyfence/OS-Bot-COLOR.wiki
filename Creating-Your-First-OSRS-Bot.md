@@ -166,7 +166,9 @@ OSBC has built-in utilities that can be used to enhance bot functionality. Many 
 ## Window & Mouse
 By default, when a bot is started, OSBC scans your monitor for the game window, then performs a series of image-matching operations to locate various UI elements. This process is handled *automatically* by the `Window` utility, and the results are stored in a Bot property called `win`. After this happens, the `main_loop()` begins.
 
-Let's add some code to our `main_loop` that moves the mouse around various UI regions. We can do this using the Mouse utility. All bots have a `mouse` property for doing so.
+![206949051-16e1bf57-a189-4eda-bbb2-1864e2849c45](https://user-images.githubusercontent.com/44652363/210302567-28422d25-8c81-4c73-99df-ebcc30ee771c.gif)
+
+Let's add some code to our `main_loop` that moves the mouse around various UI regions. We can do this using the `Mouse` utility. All bots have a `mouse` property for doing so.
 
 Since these utilities are innate to all bots, we can access them using the `self.` keyword.
 
