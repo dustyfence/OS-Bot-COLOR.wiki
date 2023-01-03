@@ -175,8 +175,8 @@ Since these utilities are innate to all bots, we can access them using the `self
 ```python
     def main_loop(self):
         # Setup APIs
-        api_m = MorgHTTPSocket()
-        api_s = StatusSocket()
+        # api_m = MorgHTTPSocket()
+        # api_s = StatusSocket()
 
         # Main loop
         start_time = time.time()
@@ -278,8 +278,8 @@ import utilities.color as clr
 ```python
     def main_loop(self):
         # Setup APIs
-        api_m = MorgHTTPSocket()
-        api_s = StatusSocket()
+        # api_m = MorgHTTPSocket()
+        # api_s = StatusSocket()
 
         # Main loop
         start_time = time.time()
@@ -323,12 +323,13 @@ Another blessing of RuneLite is that there are plugins that expose useful, truth
 
 They are great for checking if the player is performing animations, if the player is in combat, what items are in the inventory and *where*, and so on.
 
-In the `template` bot, both APIs have been initialized by default at the top of the `main_loop()`. It's as easy as typing `api_m. + space` to see all the functions available.
+In the `template` bot, both APIs have been added by default at the top of the `main_loop()` (commented out). It's as easy as typing `api_m. + space` to see all the functions available.
 
 Let's modify our bot to chop down a few trees, then drop the logs.
 
-1. Adjust the tree-searching code so that it only executes if the Morg API says that the player is idle.
-2. Add a `self.mouse.click()` after the mouse moves to the tree.
+1. Uncomment the `api_m` line at the top of the `main_loop()` function.
+2. Adjust the tree-searching code so that it only executes if the Morg API says that the player is idle.
+3. Add a `self.mouse.click()` after the mouse moves to the tree.
 ```python
             # If we are idle, click on a tree
             if api_m.get_is_player_idle():
