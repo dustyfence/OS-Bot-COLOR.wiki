@@ -1,7 +1,5 @@
 *Updated to v0.3.1-alpha*
 
-# Creating Your First OSRS Bot
-
 ## Prerequisites
 This tutorial will walk you through the basics of creating your first OSBC bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). Before beginning, consider reading the [Design](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Design) document to better understand the architecture of OSBC. Please see the [Developer Setup](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Developer-Setup) page for instructions on how to set up your development environment.
 
@@ -71,9 +69,9 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
 
 ## Test the Bot
 1. Run the `src/OSBC.py` file to display the UI.
-2. Navigate to the OSRS tab.
+2. In the navigation pane on the left, click the dropdown menu and select "OSRS".
 3. Click `Launch OSRS` to start RuneLite. Locate the RuneLite executable if it is your first time. This launches the game with custom settings that OSBC needs to function.
-   1. Log in to your account.
+   1. Log in to your OSRS account.
 4. Select your bot from the list on the left.
 5. Open the `Options` panel and set the bot to run for 1 minute.
 6. Click `Play` or `Ctrl` to start the bot.
@@ -265,7 +263,7 @@ One of the most powerful features of OSBC is how it takes advantage of RuneLite 
 
 Outlined objects/NPCs can be represented in code as a `RuneLiteObject`. It functions very similarly to a Rectangle, but the `random_point()` function will only return a point that is within the irregular outline.
 
-Assuming you are using a fresh OSRS account with access to an axe, let's modify our bot to locate outlined trees.
+Assuming you are using a fresh OSRS account with access to an axe and tinderbox, let's modify our bot to locate outlined trees.
 
 In the game:
 1. Move your character near normal trees.
