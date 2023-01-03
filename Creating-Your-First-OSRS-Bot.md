@@ -261,6 +261,7 @@ In English, this code translates to: "If the user has enabled breaks, there is a
 `self.take_break()` is a function that is defined in the `Bot` class. It is a simple way to take a random pause while elegantly updating the message log with the break duration. It also makes use of the RandomUtil module.
 
 ## RuneLite Computer Vision (runelite_cv) & Color Module
+### Geometry: RuneLiteObject
 One of the most powerful features of OSBC is how it takes advantage of RuneLite plugins - namely `Object Markers`, `NPC Indicators`, and `Ground Items`. These plugins allow the bot to identify objects, NPCs, and items on the ground using computer vision. This is done using the `runelite_cv` module. Many useful functions are already defined in the `RuneLiteBot` class.
 
 Outlined objects/NPCs can be represented in code as a `RuneLiteObject`. It functions very similarly to a Rectangle, but the `random_point()` function will only return a point that is within the irregular outline.
