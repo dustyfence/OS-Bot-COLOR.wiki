@@ -9,6 +9,6 @@ Monetary contributions are not required, but are always appreciated. If you woul
   </a>
 <p align="center">
   <a href="https://www.paypal.com/paypalme/kelltom" target="_blank">
-    <img src="images/Donating/paypal.png" alt="Buy Me A Coffee" height="300">
+    <img src="https://i.imgur.com/6EFKj2m.png" alt="PayPal" height="60">
   </a>
 </p>
