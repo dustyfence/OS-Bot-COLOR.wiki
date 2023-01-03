@@ -12,7 +12,9 @@
  [Quick Start](Quick-Start)
 
 # Tutorials	
- [Creating Your First OSRS Bot](Creating-Your-First-OSRS-Bot)	
+ [Creating Your First OSRS Bot](Creating-Your-First-OSRS-Bot)
+
+ [Testing a Bot Without the UI](Testing-a-Bot-Without-the-UI)
 
  [Launching a Bot With Custom Settings](Launching-a-Bot-With-Custom-Settings)
 

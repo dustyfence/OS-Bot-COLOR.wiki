@@ -154,11 +154,7 @@ We will make use of this option in later sections.
 # Part 2.5: UI-less Testing
 Tired of stumbling through the UI every time you want to test your bot? You can run your bot in UI-less mode.
 
-1. Make sure RuneLite has been launched via OSBC.
-2. Make sure your bot's options have been initialized with values in the `__init__()` function.
-3. Open `src/OSBC.py` and scroll to the bottom of the file.
-4. You'll see some code saying `if __name__ == "__main__":`. This is the entry point for the program. By modifying a few lines here, we can force `OSBC.py` to run our bot immediately.
-5. Read & address each comment carefully, they tell you exactly what you need to do.
+Visit the [Testing a Bot Without the UI](Testing-a-Bot-Without-the-UI) page for more information.
 
 <br></br>
 # Part 3: Utilities

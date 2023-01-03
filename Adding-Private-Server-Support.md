@@ -77,6 +77,11 @@ class ZarosWoodcutter(ZarosBot):
 
 This bot is practically the same as the original template. The only real difference is that it inherits from the new game baseclass instead.
 
+2. Inside your `src/model/zaros` folder, add an `__init__.py` file. This file is required to tell OSBC where to find your bot classes in order to add them to the UI dynamically. The contents of this file should be as follows:
+```python
+from .woodcutter import ZarosWoodcutter
+```
+
 ## Part 3: RuneLite Settings
 If your game is based on RuneLite, you will need to create a new settings file for it. This file will be used to launch RuneLite with the correct settings for your game. Creating a good base settings file for your RSPS can be challenging. Using Zaros RSPS as the example again, here's the best way to start:
 
