@@ -1,1 +1,1 @@
-<a href="{{ '/' | absolute_url }}{{ site.sidebar_next.url }}" class="button">{{ site.sidebar_next.name }}</a>
+<a href="{{ site.sidebar_next.url }}" style="position: fixed; right: 0; bottom: 0;">Next Page</a>
