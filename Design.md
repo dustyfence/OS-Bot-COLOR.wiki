@@ -52,7 +52,7 @@ OSBC also contains a number of utilities that are used by bots. Most utilities a
 - `debug.py` - Contains functions for debugging and logging.
 - `geometry.py` - Contains data structures for representing points, rectangles, and irregular polygons (outlined RuneLite objects). This allows developers to easily access the coordinates of these objects on screen.
 - `imagesearch.py` - Contains custom functions for locating images on screen.
-- `mouse_utils.py` - Contains functions for moving the mouse and clicking on the game client in a human-like manner.
+- `mouse.py` - Contains functions for moving the mouse and clicking on the game client in a human-like manner.
 - `ocr.py` - Contains custom functions for performing optical character recognition on OSRS fonts.
 - `options_builder.py` - Contains functions for building a dynamic UI for collecting user input for setting bot options.
 - `random_util.py` - Contains a collection of functions for sophisticated random number generation.
