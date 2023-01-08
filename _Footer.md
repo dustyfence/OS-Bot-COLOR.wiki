@@ -1,3 +1,4 @@
-<div style="text-align: right;">
-  <a href="{{ site.sidebar_next.url }}" style="position: fixed; right: 0; bottom: 0;">Next Page</a>
+<div style="position: fixed; bottom: 0; display: flex; justify-content: space-between; width: 100%;">
+  <a href="{{ site.sidebar_previous.url }}" style="text-align: left;">Previous Page</a>
+  <a href="{{ site.sidebar_next.url }}" style="text-align: right;">Next Page</a>
 </div>
