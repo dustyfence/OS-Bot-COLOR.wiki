@@ -22,3 +22,6 @@ Please only use Linux if you know what you're doing. OSBC has only been tested i
    3. Install the dependencies `pip install -r requirements.txt`
 4. Run `./src/OSBC.py`
    1. If you encounter a Tkinter error, run `sudo apt install python3-tk`
+
+## Note:
+OSBC currently does not work well with scaled-resolution screens. Please set your resolution scaling to 100% in your operating system settings.
