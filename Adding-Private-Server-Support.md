@@ -134,7 +134,7 @@ Let's *pretend* that Zaros RSPS has a custom minimap that looks something like t
 
 OSBC needs to identify the UI on bot startup, and it will fail since it can't find the original OSRS-style minimap. To fix this, we can photoshop the Zaros minimap such that it only contains the frame of the minimap (i.e., the parts of the minimap that never change).
 
-![zaros_map_transparent](https://user-images.githubusercontent.com/44652363/210458141-86081960-be77-4eed-b6c2-3e3df4a00263.png)
+![zaros_map_transparent](https://user-images.githubusercontent.com/44652363/211671767-5ee1afa3-74ab-4481-bdc9-5d017938f9a1.png)
 
 Now, let's override the `__locate_minimap()` function of the `Window` class. This function is called at bot start to locate the minimap and its inner components. By defining our own function here, we can tell OSBC to look for the new minimap frame instead. A good course of action would be to copy the code from the `Window` class, then modify it accordingly.
 
