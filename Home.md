@@ -1,5 +1,3 @@
 # Welcome to the OSRS-Bot-COLOR wiki!
 
-This is where you can learn about the program, how and why it was created, how to use it, and how to add your own modifications.
-
-A special thanks goes out to Tom Schimansky for his [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) project, as well as [Sly Automation](https://github.com/slyautomation) for inspiring some computer vision solutions.
+Welcome to the official documentation! Here, you will find all the information you need to get started with `OSRS Bot Color` (OSBC) and learn about its features and capabilities. You can learn about the program's development history, its purpose and goals, and step-by-step instructions on how to use it. If you wish to contribute to the project, I have provided resources and guidelines for doing so, including information on how to raise issues, request features and submit code. I'd like to extend a special thanks to Tom Schimansky for his [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) project, and [Sly Automation](https://github.com/slyautomation) for inspiring some of our computer vision solutions.
