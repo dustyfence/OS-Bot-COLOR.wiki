@@ -17,7 +17,7 @@ For more, see the [OSRS Wiki](https://oldschool.runescape.wiki/w/Botting#Colour_
 
 ### Cons:
 - Color bots are prone to strange behaviour. Without careful design, they can lose their way and look very suspicious to nearby players.
-- They do not have access to the game's code (or RuneLite's API), meaning they don't have access to the most accurate details of the game's state (E.g., exact location of NPCs, nearby players, items matching IDs, etc.). This makes extracting game information *challenging*.
+- They do not have access to the game's code (or RuneLite's core API), meaning they don't have access to the most accurate details of the game's state (E.g., exact location of NPCs, nearby players, items matching IDs, etc.). This makes extracting game information *challenging*. Luckily, some game state information can be exposed by RuneLite plugins, which is mentioned below.
 
 ## How OSBC compensates for drawbacks
 Luckily, OSRS-Bot-COLOR was designed with the cons of color bots in mind. OSBC uses **computer vision** to compensate for the lack of access to game information (E.g., image searching, optical character recognition, color isolation, etc.). This means that even though we can't access RuneLite data directly, we can still make use of various plugins by scanning the game client for certain visuals, as we would with our eyes. 
