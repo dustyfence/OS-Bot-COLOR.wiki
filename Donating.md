@@ -5,10 +5,11 @@ Monetary contributions are not required, but are always appreciated. If you woul
 <br></br>
 <p align="center">
   <a href="https://www.buymeacoffee.com/kelltom" target="_blank">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="60px">
+    <img src="https://i.imgur.com/5X29MVY.png" alt="Buy Me A Coffee" height="100px">
   </a>
+</p>
 <p align="center">
   <a href="https://www.paypal.com/paypalme/kelltom" target="_blank">
-    <img src="https://i.imgur.com/6EFKj2m.png" alt="PayPal" height="60">
+    <img src="https://i.imgur.com/6EFKj2m.png" alt="PayPal" height="100px">
   </a>
 </p>
