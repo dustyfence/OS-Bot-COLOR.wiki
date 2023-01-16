@@ -11,6 +11,7 @@ In some cases, your bot may benefit from a further-customized RuneLite plugin co
 3. Launch RuneLite via the `Launch <game>` button.
 4. Manually configure the RuneLite plugins to your liking via the RuneLite interface.
    1. Sometimes you need to stay logged in for a few minutes for the changes to take effect.
+   2. It is wise to _not_ change object/tile/npc tagging plugin properties, such as their width and feathering. This may negatively affect OSBC's ability to locate outlined objects. You can safely adjust their colors though, if you intend to pre-tag objects to be saved in your settings file.
 5. Log out, and close RuneLite. Your settings have been saved to `src/runelite_settings/temp.properties`.
 
 ## Step 2: Organize Your Bot Files
