@@ -7,8 +7,7 @@ Monetary contributions are not required, but are always appreciated. If you woul
   <a href="https://www.buymeacoffee.com/kelltom" target="_blank">
     <img src="https://i.imgur.com/5X29MVY.png" alt="Buy Me A Coffee" height="100px">
   </a>
-</p>
-<p align="center">
+  &nbsp;&nbsp;&nbsp;
   <a href="https://www.paypal.com/paypalme/kelltom" target="_blank">
     <img src="https://i.imgur.com/6EFKj2m.png" alt="PayPal" height="100px">
   </a>
