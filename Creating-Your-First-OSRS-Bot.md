@@ -63,7 +63,7 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
 
 ```python
             # -- Perform bot actions here --
-            self.log("Hello World!")
+            self.log_msg("Hello World!")
             time.sleep(1) # pause for 1 second
 ```
 
