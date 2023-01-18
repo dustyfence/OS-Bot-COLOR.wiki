@@ -1,6 +1,6 @@
 ## Prerequisites
 This tutorial assumes you already have a bot class to work from. This tutorial is relevant for any bot for any *RuneLite-based* game.
-I was refer to your bot class as `<bot>`, and the game it's for as `<game>`.
+I will refer to your bot class as `<bot>`, and the game it's for as `<game>`.
 
 # Launching a Bot With Custom Settings
 In some cases, your bot may benefit from a further-customized RuneLite plugin configuration. For instance, if you bot requires numerous objects on screen to be highlighted various colors, it is not ideal to force the user to do that manually each time they use the bot. This tutorial will show you how to add a `launch game` button to your bot's control panel.
@@ -11,19 +11,19 @@ In some cases, your bot may benefit from a further-customized RuneLite plugin co
 3. Launch RuneLite via the `Launch <game>` button.
 4. Manually configure the RuneLite plugins to your liking via the RuneLite interface.
    1. Sometimes you need to stay logged in for a few minutes for the changes to take effect.
-   2. It is wise to _not_ change object/tile/npc tagging plugin properties, such as their width and feathering. This may negatively affect OSBC's ability to locate outlined objects. You can safely adjust their colors though, if you intend to pre-tag objects to be saved in your settings file.
-5. Log out, and close RuneLite. Your settings have been saved to `src/runelite_settings/temp.properties`.
+   2. It is wise to _not_ change object/tile/npc tagging plugin properties, such as their width and feathering. This may negatively affect OSBC's ability to locate outlined objects. You can safely adjust their colors though if you intend to pre-tag objects with specific colors.
+5. Log out, and close RuneLite. Your custom settings have been saved to `src/runelite_settings/temp.properties`.
 
 ## Step 2: Organize Your Bot Files
 1. In `src/model/<game>/` create a new *folder* where your bot file & settings file will live.
    1. Give it a name relevant to `<bot>`.
-2. Move your bot file into the new folder.
-3. In `src/model/<game>/__init__.py`, adjust the reference to your bot such that it points to the new location.
+2. Move your bot file into this new folder.
+3. In `src/model/<game>/__init__.py`, adjust the reference to your bot such that it points to the new location (`from .<folder>.<bot_filename> import <bot>`).
 4. Copy `src/runelite_settings/temp.properties` into the new folder. Call it `custom_settings.properties`.
 5. Edit this file, removing any lines that contain `rsprofile`. These lines may expose your account name, so it is best to remove them.
 
 ## Step 3: Add a Launch Button to Your Bot's Control Panel
-1. In `src/view/<game>/<bot>.py`, import the `game_launcher` utility, and `pathlib`.
+1. In `src/model/<game>/<bot>.py`, import the `game_launcher` utility, and `pathlib`.
 ```python
 import utilities.game_launcher as launcher
 import pathlib
@@ -41,6 +41,15 @@ def launch_game(self):
 4. In the `launch_game` method, identify the path to your custom settings file, and pass it to the `launch_runelite_with_settings` method.
 ```python
 def launch_game(self):
+    settings = pathlib.Path(__file__).parent.joinpath("custom_settings.properties")
+    launcher.launch_runelite_with_settings(self, settings)
+```
+5. (Optional) If it is important that the user does not have an instance of RuneLite already running, add this:
+```python
+def launch_game(self):
+    if launcher.is_program_running("RuneLite"):
+        self.log_msg("RuneLite is already running. Please close it and try again.")
+        return
     settings = pathlib.Path(__file__).parent.joinpath("custom_settings.properties")
     launcher.launch_runelite_with_settings(self, settings)
 ```
