@@ -4,6 +4,7 @@
 3. Open `src/OSBC.py` and scroll to the bottom of the file.
 4. You'll see some code saying `if __name__ == "__main__":`. This is the entry point for the program. By modifying a few lines here, we can force `OSBC.py` to run our bot immediately.
 5. Read & address each comment carefully, they tell you exactly what you need to do.
+6. Running the `OSBC.py` will run the bot immediately.
 
 ## Example
 Here is an example of `OSBC.py` configured to automatically play the `OSRSWoodcutter` bot when the file is run:
