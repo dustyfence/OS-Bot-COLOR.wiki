@@ -3,9 +3,10 @@
 2. Clone/download this repository
 3. Open the project folder in your IDE (VS Code preferred)
 4. Open the repository folder in a terminal window
-   1. Create a virtual environment ```python -m venv env``` or ```py -m venv env``` if you have multiple versions of Python installed
-   2. Activate the newly created virtual environment ```.\env\Scripts\activate```
-   3. Install the dependencies ```pip install -r requirements.txt```
+   1. (NOTE) If you downloaded OSBC as a .zip file, be aware there may be a duplicate container folder.
+   2. Create a virtual environment ```python -m venv env``` or ```py -m venv env``` if you have multiple versions of Python installed
+   3. Activate the newly created virtual environment ```.\env\Scripts\activate```
+   4. Install the dependencies ```pip install -r requirements.txt```
 5. Run `./src/OSBC.py` *(may need to restart IDE for it to recognize installed dependencies)*
 
 ## <img height=20 src="Images/Developer Setup/linux_logo.png"/> Linux
