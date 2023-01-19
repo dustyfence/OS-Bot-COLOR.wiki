@@ -74,10 +74,10 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
    1. Log in to your OSRS account.
 4. Select your bot from the list on the left.
 5. Open the `Options` panel and set the bot to run for 1 minute.
-6. Click `Play` or `Ctrl` to start the bot.
+6. Click `Play` to start the bot. Hover over the button to see a key-bound shortcut.
    1. Watch the UI for the `Hello World!` message every second.
    2. Note the progress bar increasing over time.
-7. Click `Stop` or `Ctrl` to stop the bot.
+7. Click `Stop` to stop the bot.
 8. Close the UI.
 
 ## RuneLite Settings
@@ -200,9 +200,9 @@ Since these utilities are innate to all bots, we can access them using the `self
 
 ### Test it Out
 1. Launch OSBC.
-2. Proceed to test your bot like normal. Set options and press `Play` or `Ctrl` to start the bot.
+2. Proceed to test your bot like normal. Set options and press `Play` to start the bot.
 3. You should see the mouse move to each major UI element repeatedly.
-4. Press the `Stop` button or `Ctrl` to stop the bot.
+4. Press the `Stop` button to stop the bot.
 5. Change the size of your game window (either in Fixed or Resizable mode) and repeat step 2. This demonstrates how OSBC relocates UI elements on bot start.
 
 ## Geometry: Points and Rectangles
