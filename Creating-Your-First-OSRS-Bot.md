@@ -3,6 +3,8 @@
 ## Prerequisites
 This tutorial will walk you through the basics of creating your first OSBC bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). Before beginning, consider reading the [Design](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Design) document to better understand the architecture of OSBC. Please see the [Developer Setup](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Developer-Setup) page for instructions on how to set up your development environment.
 
+It is also important that your operating system is not running a scaled resolution. In other words, you must be running 100% scaling.
+
 ## Safety
 It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex.
 
