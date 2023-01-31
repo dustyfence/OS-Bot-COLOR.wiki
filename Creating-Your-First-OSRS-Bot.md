@@ -1,5 +1,3 @@
-*Updated to v0.3.1-alpha*
-
 ## Prerequisites
 This tutorial will walk you through the basics of creating your first OSBC bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). Before beginning, consider reading the [Design](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Design) document to better understand the architecture of OSBC. Please see the [Developer Setup](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Developer-Setup) page for instructions on how to set up your development environment.
 
