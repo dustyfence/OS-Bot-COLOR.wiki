@@ -6,10 +6,10 @@ Pull requests for features are welcome. Please open an issue first to discuss th
 [Join the Discord Server](https://discord.gg/Znks7Smya4)
 
 ## Git Branching Model & Guidelines
-The project has been developed in a `Git Flow` style during Alpha development. This means that the `main` branch is the stable branch, and the `development` branch is where new features are staged. The `development` branch is where all pull requests should be made to _unless_ they are minor/backwards-compatible changes or urgent bug fixes. Most PRs should be *based on* the `main` branch unless they build on features staged for a later release. Please ensure that PRs are made for a single feature at a time (i.e., PRs that include a wide variety of unrelated changes will be rejected), and try to provide a good description of the changes made. In later iterations, we will move towards trunk-based CI/CD.
+The project follows `GitHub Flow` during Alpha development. This means that the `main` branch is the most up-to-date version of the project. Please ensure that PRs are made for a single feature at a time (i.e., PRs that include a wide variety of unrelated changes will be rejected), and try to provide a good description of the changes made.
 
 ## Code Style
-OSBC uses Flake8 for code style and follows Google-style docstrings. We also use Black for code formatting. Please run the `pre-commit run --all-files` command locally before committing your changes to ensure that your code is formatted correctly.
+OSBC uses Flake8 to enforce PEP8 standards and follows Google-style docstrings. We also use Black for code formatting. Please run the `pre-commit run --all-files` command locally before committing your changes to ensure that your code is formatted correctly.
 
 ## Versioning
 During the alpha and beta development stages, versions are denoted with a prefix of `v0` followed by 2 more digits. The second digit indicates a major feature or set of features, and the third digit indicates minor updates that are safe to merge with the existing feature set. For example, `v0.3.4-alpha` denotes the fourth minor update in the third set of features during the alpha development stage -- when the version reaches `v0.4.0-alpha`, this would imply a large feature was added and pulling this into your existing project may result in merge conflicts.
