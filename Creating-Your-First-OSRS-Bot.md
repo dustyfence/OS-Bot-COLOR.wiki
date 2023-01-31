@@ -80,7 +80,7 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
    1. Watch the UI for the `Hello World!` message every second.
    2. Note the progress bar increasing over time.
 7. Click `Stop` to stop the bot.
-8. Close the UI.
+8. Close the UI. You can keep RuneLite running.
 
 ## RuneLite Settings
 OSBC depends on a special RuneLite plugin configuration to work properly. OSBC only uses official plugins. When you launch RuneLite via OSBC's interface, it will look for a settings file in the `src/runelite_settings/` folder with a name that matches this format: `<game_title>_settings.properties`. Later, we will discuss how to bundle a completely custom RuneLite configuration specifically for your bot.
