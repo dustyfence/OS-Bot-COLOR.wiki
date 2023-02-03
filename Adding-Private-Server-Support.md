@@ -1,7 +1,7 @@
 ## Prerequisites
 OSBC is meant for *OSRS-based games*. In other words, by default, it is only suitable for games that use the default OSRS interface style (with minor variations). Bots for games that have highly customized interfaces or use the [2005](https://camo.githubusercontent.com/189c991be1be17c3af6da9872adc3f9d5d1372ef94ba3923d849331b3831d764/68747470733a2f2f692e696d6775722e636f6d2f6b6e627973716c2e706e67), [2006](https://camo.githubusercontent.com/b3aa1e47190d801bcd635cc9d7e2d4aa12eaf43978aaffe0d5d7f5f43614238f/68747470733a2f2f692e696d6775722e636f6d2f6a327a677248502e706e67), or [2010](https://camo.githubusercontent.com/01bfb59a639d690a4c3df05f52b265b23905e5c4ff26af0314fc3666b47f6a5b/68747470733a2f2f692e696d6775722e636f6d2f6c4530755246392e706e67) gameframes will require additional modification to work with OSBC, and it cannot be guaranteed that the utilities will work correctly.
 
-## Note
+## Important Note
 This tutorial uses `Zaros RSPS` as an example. Much of this does not *actually* apply to Zaros RSPS, it's just the first RSPS that came to mind. If you are adding support for a game that is not Zaros, you can replace all instances of `Zaros` with the name of your game.
 
 # Adding Private Server Support
