@@ -198,4 +198,14 @@ _Tip: The `Rectangle Selection` tool in Photoshop can be used within your custom
 
 ![image](https://user-images.githubusercontent.com/44652363/218281140-48e61d5b-c7ef-435f-b324-9b3469efbb0b.png)
 
+```python
+# Image search your minimap template. This returns its Rectangle position relative to the whole screen.
+m: Rectangle = imsearch.search_img_in_rect(...)
+
+# Store the location of the HP text.
+# We use the values from Photoshop + the found template to store the location
+# relative to the entire computer screen.
+self.hp_orb_text = Rectangle(left=4 + m.left, top=55 + m.top, width=20, height=13)
+```
+
 This is a very simplified example of how to define a custom window class. You may need to do this for any/all of the 3 core UI components (chatbox, minimap, or control panel). In 90% of cases, you'll just need to replace the minimap as we did in this guide, as some RSPSs tend to modify it. To maintain the full feature set of OSBC, you should make sure each inner property of the UI component is defined (E.g., `hp_orb_text`, `compass_orb`, etc.).
