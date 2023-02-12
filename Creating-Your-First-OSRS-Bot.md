@@ -248,11 +248,11 @@ import utilities.random_util as rd
 ```
 2. In the `main_loop()` prior to moving the mouse around, add the following code:
 ```python
-            # 10% chance to take a break between clicks
-            if rd.random_chance(probability=0.10) and self.take_breaks:
+            # 5% chance to take a break between clicks
+            if rd.random_chance(probability=0.05) and self.take_breaks:
                 self.take_break(max_seconds=15)
 ```
-In English, this code translates to: "If the user has enabled breaks, there is a a 10% chance that we will take a random-length break (no longer than 15 seconds)."
+In English, this code translates to: "If the user has enabled breaks, there is a a 5% chance that we will take a random-length break (no longer than 15 seconds)."
 
 `self.take_break()` is a function that is defined in the `Bot` class. It is a simple way to take a random pause while elegantly updating the message log with the break duration. It also makes use of the RandomUtil module.
 
