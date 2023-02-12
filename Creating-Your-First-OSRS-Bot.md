@@ -322,7 +322,7 @@ Another blessing of RuneLite is that there are plugins that expose useful, truth
 
 They are great for checking if the player is performing animations, if the player is in combat, what items are in the inventory and *where*, and so on.
 
-In the `template` bot, both APIs have been added by default at the top of the `main_loop()` (commented out). It's as easy as typing `api_m. + space` to see all the functions available.
+In the template bot, both APIs have been added by default at the top of the `main_loop()` (commented out). It's as easy as typing `api_m. + space` to see all the functions available.
 
 Let's modify our bot to chop down a few trees, then drop the logs.
 
