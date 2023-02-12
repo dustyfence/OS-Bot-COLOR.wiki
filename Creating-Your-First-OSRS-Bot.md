@@ -4,9 +4,9 @@ This tutorial will walk you through the basics of creating your first OSBC bot. 
 It is also important that your operating system is not running a scaled resolution. In other words, you must be running 100% scaling.
 
 ## Safety
-It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex.
+It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex. Consider creating a new OSRS account for botting, and only running bots on a main account when you're confident in its quality.
 
-Consider creating a new OSRS account for botting. You should do this while using a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, you can try a free product like [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not very reliable. If you are serious about botting, I'd recommend purchasing a more reputable VPN service.
+You may also want to consider using a VPN, otherwise, your personal IP address could become flagged should your bot get caught. If you plan to take this route, I recommend opting for a reputable VPN service with a dedicated static IP. With that said, many people have reported increased ban rates (outside of this project) when using free VPN/proxy services. Many believe that your bot has the best odds of survival when you remain on your home IP. At the end of the day, it is up to you to decide how you approach this.
 
 ## Help
 If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/Znks7Smya4).
