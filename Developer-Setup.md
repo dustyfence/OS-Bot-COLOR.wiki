@@ -1,7 +1,8 @@
 ## <img height=20 src="Images/Developer Setup/windows_logo.png"/> Windows
 1. Install [Python 3.10](https://www.python.org/downloads/release/python-3109/) *(newer versions are not compatible)*
 2. Clone/download this repository
-3. Open the project folder in your IDE (VS Code preferred)
+3. Open the project folder in your editor/IDE
+   1. (NOTE) It is *highly* recommended that you use Visual Studio Code. Some IDEs (like Pycharm) are known to have import pathing issues with this project.
 4. Open the repository folder in a terminal window
    1. (NOTE) If you downloaded OSBC as a .zip file, be aware there may be a duplicate container folder.
    2. Create a virtual environment ```python -m venv env``` or ```py -m venv env``` if you have multiple versions of Python installed

@@ -1,12 +1,12 @@
-*Updated to v0.3.1-alpha*
-
 ## Prerequisites
 This tutorial will walk you through the basics of creating your first OSBC bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). Before beginning, consider reading the [Design](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Design) document to better understand the architecture of OSBC. Please see the [Developer Setup](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Developer-Setup) page for instructions on how to set up your development environment.
 
-## Safety
-It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex.
+It is also important that your operating system is not running a scaled resolution. In other words, you must be running 100% scaling.
 
-Consider creating a new OSRS account for botting. You should do this while using a VPN, otherwise, your IP address will be linked to your new bot account. If you do not have a VPN, you can try a free product like [Windscribe](https://windscribe.com/) to get started. Note that free VPN services are usually not very reliable. If you are serious about botting, I'd recommend purchasing a more reputable VPN service.
+## Safety
+It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex. Consider creating a new OSRS account for botting, and only running bots on a main account when you're confident in its quality.
+
+You may also want to consider using a VPN, otherwise, your personal IP address could become flagged should your bot get caught. If you plan to take this route, I recommend opting for a reputable VPN service with a dedicated static IP. With that said, many people have reported increased ban rates (outside of this project) when using free VPN/proxy services. Many believe that your bot has the best odds of survival when you remain on your home IP. At the end of the day, it is up to you to decide how you approach this.
 
 ## Help
 If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/Znks7Smya4).
@@ -78,7 +78,7 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
    1. Watch the UI for the `Hello World!` message every second.
    2. Note the progress bar increasing over time.
 7. Click `Stop` to stop the bot.
-8. Close the UI.
+8. Close the UI. You can keep RuneLite running.
 
 ## RuneLite Settings
 OSBC depends on a special RuneLite plugin configuration to work properly. OSBC only uses official plugins. When you launch RuneLite via OSBC's interface, it will look for a settings file in the `src/runelite_settings/` folder with a name that matches this format: `<game_title>_settings.properties`. Later, we will discuss how to bundle a completely custom RuneLite configuration specifically for your bot.
@@ -248,11 +248,11 @@ import utilities.random_util as rd
 ```
 2. In the `main_loop()` prior to moving the mouse around, add the following code:
 ```python
-            # 10% chance to take a break between clicks
-            if rd.random_chance(probability=0.10) and self.take_breaks:
+            # 5% chance to take a break between clicks
+            if rd.random_chance(probability=0.05) and self.take_breaks:
                 self.take_break(max_seconds=15)
 ```
-In English, this code translates to: "If the user has enabled breaks, there is a a 10% chance that we will take a random-length break (no longer than 15 seconds)."
+In English, this code translates to: "If the user has enabled breaks, there is a a 5% chance that we will take a random-length break (no longer than 15 seconds)."
 
 `self.take_break()` is a function that is defined in the `Bot` class. It is a simple way to take a random pause while elegantly updating the message log with the break duration. It also makes use of the RandomUtil module.
 
@@ -322,7 +322,7 @@ Another blessing of RuneLite is that there are plugins that expose useful, truth
 
 They are great for checking if the player is performing animations, if the player is in combat, what items are in the inventory and *where*, and so on.
 
-In the `template` bot, both APIs have been added by default at the top of the `main_loop()` (commented out). It's as easy as typing `api_m. + space` to see all the functions available.
+In the template bot, both APIs have been added by default at the top of the `main_loop()` (commented out). It's as easy as typing `api_m.` to see all the functions available.
 
 Let's modify our bot to chop down a few trees, then drop the logs.
 
