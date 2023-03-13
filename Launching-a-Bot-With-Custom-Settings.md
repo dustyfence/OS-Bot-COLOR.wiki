@@ -1,3 +1,5 @@
+_**This page is outdated/under construction as of OSBC update v0.5.0, although, a majority of the instructions still apply. For usage examples of the updated `game_launcher` tool, see [here](https://github.com/kelltom/OSRS-Bot-COLOR/releases/tag/v0.5.0-alpha)**_
+
 ## Prerequisites
 This tutorial assumes you already have a bot class to work from. This tutorial is relevant for any bot for any *RuneLite-based* game.
 I will refer to your bot class as `<bot>`, and the game it's for as `<game>`.
@@ -11,7 +13,7 @@ In some cases, your bot may benefit from a further-customized RuneLite plugin co
 3. Launch RuneLite via the `Launch <game>` button.
 4. Manually configure the RuneLite plugins to your liking via the RuneLite interface.
    1. Sometimes you need to stay logged in for a few minutes for the changes to take effect.
-   2. It is wise to _not_ change object/tile/npc tagging plugin properties, such as their width and feathering. This may negatively affect OSBC's ability to locate outlined objects. You can safely adjust their colors though if you intend to pre-tag objects with specific colors.
+   2. It is wise _not_ to change object/tile/npc tagging plugin properties, such as their width and feathering. This may negatively affect OSBC's ability to locate outlined objects. You can safely adjust their colors though if you intend to pre-tag objects with specific colors.
 5. Log out, and close RuneLite. Your custom settings have been saved to `src/runelite_settings/temp.properties`.
 
 ## Step 2: Organize Your Bot Files
