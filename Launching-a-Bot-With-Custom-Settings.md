@@ -1,5 +1,4 @@
 
-
 # Introduction
 In some cases, your bot may benefit from a further-customized RuneLite plugin configuration. For instance, if your bot requires numerous objects on screen to be highlighted various colors, it is not ideal to force the user to tag them manually each time they use the bot. This tutorial will show you how to add a `launch game` button to your bot's control panel that will fire-up the game with specific settings.
 
