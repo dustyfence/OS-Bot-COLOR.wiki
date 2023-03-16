@@ -71,17 +71,18 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
 1. Run the `src/OSBC.py` file to display the UI.
 2. In the navigation pane on the left, click the dropdown menu and select "OSRS".
 3. Click `Launch OSRS` to start RuneLite. Locate the RuneLite executable if it is your first time. This launches the game with custom settings that OSBC needs to function.
-   1. Log in to your OSRS account.
-4. Select your bot from the list on the left.
-5. Open the `Options` panel and set the bot to run for 1 minute.
-6. Click `Play` to start the bot. Hover over the button to see a key-bound shortcut.
+   1. ***NOTE:*** If you are running RuneLite v1.9.11.2 or greater, OSBC may ask you to locate the **Profile Manager** folder as well. This is typically located in `C:\Users\<username>\.runelite\profiles2`. You must select the `profiles2` folder, not the `.runelite` folder.
+4. In the game, log in to your OSRS account.
+5. Back in OSBC, select your bot from the list on the left.
+6. Open the `Options` panel and set the bot to run for 1 minute.
+7. In the OSBC UI, click the `Play` button to start the bot. Hover over the button to see a key-bound shortcut.
    1. Watch the UI for the `Hello World!` message every second.
    2. Note the progress bar increasing over time.
-7. Click `Stop` to stop the bot.
-8. Close the UI. You can keep RuneLite running.
+8. Click `Stop` to stop the bot.
+9. Close the UI. You can keep RuneLite running.
 
 ## RuneLite Settings
-OSBC depends on a special RuneLite plugin configuration to work properly. OSBC only uses official plugins. When you launch RuneLite via OSBC's interface, it will look for a settings file in the `src/runelite_settings/` folder with a name that matches this format: `<game_title>_settings.properties`. Later, we will discuss how to bundle a completely custom RuneLite configuration specifically for your bot.
+OSBC depends on a special RuneLite plugin configuration to work properly. OSBC only uses official plugins. When you launch RuneLite via OSBC's interface, it will look for a settings file in the `src/runelite_settings/` folder with a name that matches this format: `<game_title>_settings.properties`. For more on configuring a bot to use a custom RuneLite plugin configuration, see [Launching a Bot with Custom Settings](Launching-a-Bot-With-Custom-Settings).
 
 <br></br>
 # Part 2: Options Menu
@@ -151,8 +152,8 @@ We know that the dropdown will either give us `"Yes"` or `"No"`, so we can use a
 We will make use of this option in later sections.
 
 <br></br>
-# Part 2.5: UI-less Testing
-Tired of stumbling through the UI every time you want to test your bot? You can run your bot in UI-less mode.
+# Part 2.5: Headless Testing
+Tired of stumbling through the UI every time you want to test your bot? You can run your bot in headless mode.
 
 Visit the [Testing a Bot Without the UI](Testing-a-Bot-Without-the-UI) page for more information.
 
