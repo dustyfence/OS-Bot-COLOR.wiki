@@ -18,7 +18,8 @@ This tutorial assumes you already have a bot script to work with. This tutorial 
 
 ## Step 2: Configure Your RuneLite Plugins
 ***NOTE:** If your game uses the Profile Manager, you can access it from the menu bar (see image below). If OSBC launched RuneLite successfully, you should already have a `temp` profile selected.*
-[insert image]
+
+![RuneLite_tHO4BHQthL](https://user-images.githubusercontent.com/44652363/225480460-74d37670-ba3d-47cd-8cef-d63c96204d13.png)
 
 1. Manually configure the RuneLite plugins to your liking via the RuneLite interface.
    1. Sometimes you need to stay logged in for a few minutes for the changes to take effect.
