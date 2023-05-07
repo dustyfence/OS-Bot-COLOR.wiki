@@ -9,7 +9,7 @@ The SpriteScraper module is designed to download images from the Old School Rune
 ## Step 1: Launch OSBC and open the Sprite Scraper window
 On the main page of the OSBC user interface, you will see a button labeled "Sprite Scraper". Clicking this button will open the Sprite Scraper window.
 
-**!!Insert Scraper Home Page!!**
+![scraper_home_page](https://user-images.githubusercontent.com/44652363/236703605-9d679e50-5235-40f2-90c4-077b637d51e9.png)
 
 ## Step 2: Select the image type
 The Sprite Scraper window has radio buttons for selecting the type of image you'd like to download. The options are:
@@ -24,12 +24,12 @@ The Sprite Scraper window has a text box for entering the name of the item/spell
 
 Your input doesn't have to be perfect. The utility will compensate for capitalization and spacing. For example, `abyssal  whip ,` and `Abyssal Whip` will both download the same image.
 
-**!!Insert Scraper!!**
+![scraper](https://user-images.githubusercontent.com/44652363/236703612-52dded89-4549-4275-91ac-cbec9c0c29e0.png)
 
 ## Step 4: Download and see the results
 Click the `Submit` button and wait for the images to download. Once the download is complete, the tool will tell you where the images were saved.
 
-**!!Insert Scraper Search GIF!!**
+![scraper_search](https://user-images.githubusercontent.com/44652363/236703616-6f6a7f23-051a-4d94-bf56-05cc19676140.gif)
 
 # Sprite Scraper via Code
 You can also use the Sprite Scraper directly within your scripts. This is useful if you want to distribute a script, but don't want to include the images with it.
@@ -71,7 +71,7 @@ Here's a brief explanation of the keyword arguments used:
   - **ImageType.NORMAL** - Save normal images (default).
   - **ImageType.BANK** - Save bank images.
   - **ImageType.ALL** - Save both normal and bank images.
-- **destination** - The destination folder to save the images. Defaults to a folder named "scraper" inside the `utilities.imagesearch.BOT_IMAGES` path.
+- **destination** - The destination folder to save the images. Defaults to a folder named "scraper" inside the `utilities.imagesearch.BOT_IMAGES` path. If the path provided doesn't exist, it will be created.
 - **notify_callback** - An optional callback function used to notify the user of the progress. Defaults to the print function.
 The search_and_download method returns the destination folder where the images were saved.
 
