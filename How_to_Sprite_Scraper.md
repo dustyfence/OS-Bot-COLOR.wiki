@@ -1,7 +1,11 @@
 # Overview
 The SpriteScraper module is designed to download images from the Old School RuneScape Wiki API. It can be used programmatically via code or through a user interface. The images produced by this utility are recommended for image searching, as they have transparent backgrounds and are cropped to the image's edges. Additionally, the tool allows for downloading pre-processed images suitable for image searching within a bank/inventory interface; this removes the area of the image that could be overlapped by item stack numbers.
 
-# Usage (UI)
+## Table of Contents
+- [Sprite Scraper via User Interface](#sprite-scraper-via-user-interface)
+- [Sprite Scraper via Code](#sprite-scraper-via-code)
+
+# Sprite Scraper via User Interface
 ## Step 1: Launch OSBC and open the Sprite Scraper window
 On the main page of the OSBC user interface, you will see a button labeled "Sprite Scraper". Clicking this button will open the Sprite Scraper window.
 
@@ -27,7 +31,7 @@ Click the `Submit` button and wait for the images to download. Once the download
 
 **!!Insert Scraper Search GIF!!**
 
-# Usage (Code)
+# Sprite Scraper via Code
 You can also use the Sprite Scraper directly within your scripts. This is useful if you want to distribute a script, but don't want to include the images with it.
 
 ## Step 1: Import the necessary classes and modules
