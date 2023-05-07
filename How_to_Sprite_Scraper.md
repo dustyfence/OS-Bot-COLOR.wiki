@@ -1,5 +1,5 @@
 # Overview
-The SpriteScraper module is designed to download images from the Old School RuneScape Wiki API. It can be used programmatically via code or through a user interface. The images produced by this utility are recommended for image searching, as they have transparent backgrounds and are cropped to the image's edges. Additionally, the tool allows for downloading pre-processed images suitable for image searching within a bank/inventory interface; this removes the area of the image that could be overlapped by item stack numbers.
+The SpriteScraper module is designed to download images from the Old School RuneScape Wiki API. It can be used programmatically in your scripts, or through the OSBC user interface. The images retrieved by this utility are great for image searching, as they have transparent backgrounds and are cropped to the image's edges. Additionally, the tool allows for downloading pre-processed images suitable for searching within a bank/inventory interface; this removes the area of the image that could be overlapped by item stack numbers.
 
 ## Table of Contents
 - [Sprite Scraper via User Interface](#sprite-scraper-via-user-interface)
