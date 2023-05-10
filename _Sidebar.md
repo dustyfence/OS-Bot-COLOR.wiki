@@ -18,7 +18,7 @@
 
  [Launching a Bot With Custom Settings](Launching-a-Bot-With-Custom-Settings)
 
- [How to use OSRS Wiki Sprite Scraper](How_to_Sprite_Scraper)
+ [How to use OSRS Wiki Sprite Scraper](How-to-use-OSRS-Wiki-Sprite-Scraper.md)
 
  [Adding Private Server Support](Adding-Private-Server-Support)
 
