@@ -4,11 +4,11 @@
 3. Open the project folder in your editor/IDE
    1. (NOTE) It is *highly* recommended that you use Visual Studio Code. Some IDEs (like Pycharm) are known to have import pathing issues with this project.
 4. Open the repository folder in a terminal window
-   1. (NOTE) If you downloaded OSBC as a .zip file, be aware there may be a duplicate container folder.
-   2. Create a virtual environment ```python -m venv env``` or ```py -m venv env``` if you have multiple versions of Python installed
+   1. (NOTE) If you downloaded OSBC as a .zip file, be aware there may be a duplicate container folder
+   2. Create a virtual environment ```py -3.10 -m venv env```
    3. Activate the newly created virtual environment ```.\env\Scripts\activate```
    4. Install the dependencies ```pip install -r requirements.txt```
-5. Run `./src/OSBC.py` *(may need to restart IDE for it to recognize installed dependencies)*
+5. Run `./src/OSBC.py` *(may need to restart IDE for it to recognize installed dependencies)
 
 ## <img height=20 src="Images/Developer Setup/linux_logo.png"/> Linux
 Please only use Linux if you know what you're doing. OSBC has only been tested in Ubuntu v22.04.
