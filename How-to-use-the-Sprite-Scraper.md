@@ -1,5 +1,5 @@
 # Overview
-The SpriteScraper module is designed to download images from the Old School RuneScape Wiki API. It can be used programmatically in your scripts, or through the OSBC user interface. The images retrieved by this utility are great for image searching, as they have transparent backgrounds and are cropped to the image's edges. Additionally, the tool allows for downloading pre-processed images suitable for searching within a bank/inventory interface; this removes the area of the image that could be overlapped by item stack numbers.
+The SpriteScraper module downloads images from the game's Wiki API. It can be used programmatically in your scripts, or through the OSBC user interface. The images retrieved by this utility are great for image searching, as they have transparent backgrounds and are cropped to the image's edges. Additionally, the tool allows for downloading pre-processed images suitable for searching within a bank/inventory interface; this removes the area of the image that could be overlapped by item stack numbers.
 
 ## Table of Contents
 - [Sprite Scraper via User Interface](#sprite-scraper-via-user-interface)
@@ -7,7 +7,7 @@ The SpriteScraper module is designed to download images from the Old School Rune
 
 # Sprite Scraper via User Interface
 ## Step 1: Launch OSBC and open the Sprite Scraper window
-On the main page of the OSBC user interface, you will see a button labeled "Sprite Scraper". Clicking this button will open the Sprite Scraper window.
+On the main page of the OSBC user interface, you will see a button labelled "Sprite Scraper". Clicking this button will open the Sprite Scraper window.
 
 ![scraper_home_page](https://user-images.githubusercontent.com/44652363/236703605-9d679e50-5235-40f2-90c4-077b637d51e9.png)
 
@@ -98,7 +98,3 @@ water_rune_path = path.joinpath("Water_rune_bank.png")
 water_rune = imsearch.search_img_in_rect(water_rune_path, self.win.game_view)
 ...
 ```
-
----
-
-If this guide was helpful, or if you have any feedback, please reach out on the [official OSBC Discord server](https://discord.com/invite/Znks7Smya4).
