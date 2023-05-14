@@ -2,8 +2,6 @@
 
 ### [Home](Home)	 
 
- [About](About)	
-
  [Project Architecture](Design)	
 
 # Getting Started	
