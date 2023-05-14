@@ -1,7 +1,7 @@
-## Contributing to OSRS-Bot-COLOR
+## Contributing to OS-Bot-COLOR
 Pull requests for features are welcome. Please open an issue first to discuss the feature you would like to add, or the bug you would like to fix. Alternatively, you may join the official Discord server and discuss the project there.
 
-[Open an Issue](https://github.com/kelltom/OSRS-Bot-COLOR/issues)
+[Open an Issue](https://github.com/kelltom/OS-Bot-COLOR/issues)
 
 [Join the Discord Server](https://discord.gg/Znks7Smya4)
 

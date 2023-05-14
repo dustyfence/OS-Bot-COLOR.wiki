@@ -12,7 +12,7 @@ This tutorial assumes you already have a bot script to work with. This tutorial 
 ***NOTE:** If your RuneLite version is **1.9.11.2 or higher**, know that RuneLite uses a new feature for managing plugin configurations called the **Profile Manager**. At the time of writing this document, OSRS is likely the only game that uses this feature. Please be aware that the instructions below will specify if you need to take any special steps to use the Profile Manager.*
 
 ## Step 1: Launch RuneLite with Default OSBC Settings
-1. Launch *OSRS Bot COLOR*.
+1. Launch *OS Bot COLOR*.
 2. Navigate to your game's Home View via the sidebar in the app.
 3. Launch *RuneLite* via the `Launch <game>` button on the UI.
 

@@ -1,5 +1,5 @@
-## What is OSRS Bot COLOR?
-OSRS Bot COLOR (OSBC) is a desktop application that allows you to organize, control, and monitor color bots for 2007 Scape-style games. Additionally, it is designed to allow for the development of new bots with intuitive syntax using custom libraries.
+## What is OS Bot COLOR?
+OS Bot COLOR (OSBC) is a desktop application that allows you to organize, control, and monitor color bots for 2007 Scape-style games. Additionally, it is designed to allow for the development of new bots with intuitive syntax using custom libraries.
 
 ## Why was it created?
 OSBC originally started as a small project for managing personal Python scripts for [private servers](https://rsps.fandom.com/wiki/Runescape_Private_Server). Later, it became obvious that it had the potential to be a good general-purpose color-based automation tool. While it was designed to work for OSRS-style games, I do not endorse its usage on the official OSRS game. Ultimately, the true purpose of this tool is to provide an avenue for programming practice, and I would recommend against doing so on the live version of the game.
