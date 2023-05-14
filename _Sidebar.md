@@ -28,6 +28,3 @@
 [Contributing](Contributing)
 
 [Donating](Donating)
-
-# Licensing & Redistribution
-[Licensing & Redistribution](Licensing-&-Redistribution)
