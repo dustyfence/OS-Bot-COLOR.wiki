@@ -1,18 +1,15 @@
 ## What is OSRS Bot COLOR?
-OSRS Bot COLOR (OSBC) is a desktop application that allows you to organize, control, and monitor color bots for Old School Runescape-style games. Additionally, it is designed to allow for the development of new bots with intuitive syntax using custom libraries.
+OSRS Bot COLOR (OSBC) is a desktop application that allows you to organize, control, and monitor color bots for 2007 Scape-style games. Additionally, it is designed to allow for the development of new bots with intuitive syntax using custom libraries.
 
 ## Why was it created?
-OSBC originally started as a small project for managing personal Python scripts for [private servers](https://rsps.fandom.com/wiki/Runescape_Private_Server). Later, it became obvious that it had the potential to be a good general-purpose color-based automation tool. While it was designed to work for OSRS-style games, I do not endorse its usage on the official OSRS game. Ultimately, the true purpose of this tool is to provide an avenue for programming practice.
+OSBC originally started as a small project for managing personal Python scripts for [private servers](https://rsps.fandom.com/wiki/Runescape_Private_Server). Later, it became obvious that it had the potential to be a good general-purpose color-based automation tool. While it was designed to work for OSRS-style games, I do not endorse its usage on the official OSRS game. Ultimately, the true purpose of this tool is to provide an avenue for programming practice, and I would recommend against doing so on the live version of the game.
 
 ## What is a color bot?
-A color bot is one of the simplest ways to implement automation in Old School RuneScape. They've been around since RuneScape's debut and are still popular today. They typically function based on static pixel coordinates and their color values. Changes in pixel colors can prompt the bot to perform certain actions.
-
-For more, see the [OSRS Wiki](https://oldschool.runescape.wiki/w/Botting#Colour_bots).
+A color bot is one of the simplest ways to automate actions in video games. It's an archaic method, but thye're still popular today. They typically function based on static pixel coordinates and their color values. Changes in pixel colors can prompt the bot to perform certain actions.
 
 ### Pros:
 - They're easy to create. Even novice programmers will find that the creation of color-based scripts is intuitive.
 - They're good programming practice.
-- They can be hard to detect when coded well. Color bots do not interact with the RuneScape/RuneLite client's code, so they cannot be affected by [counter-injection](https://runescape.wiki/w/ClusterFlutterer) methods.
 - They can be used with private servers that mirror the OSRS client.
 
 ### Cons:
