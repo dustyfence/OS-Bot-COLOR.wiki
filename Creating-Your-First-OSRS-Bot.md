@@ -4,9 +4,9 @@ This tutorial will walk you through the basics of creating your first OSBC bot. 
 It is also important that your operating system is not running a scaled resolution. In other words, you must be running 100% scaling.
 
 ## Safety
-It's important to understand that Jagex is actively trying to detect and ban bots. When making/testing bots, never use your main account. The development process of writing bots is heavily based on trial and error, and mistakes can lead to your character looking suspicious or triggering bot-detection methods employed by Jagex. Consider creating a new OSRS account for botting, and only running bots on a main account when you're confident in its quality.
+Botting in Old School RuneScape is against the rules of the game. Do so at your own risk.
 
-You may also want to consider using a VPN, otherwise, your personal IP address could become flagged should your bot get caught. If you plan to take this route, I recommend opting for a reputable VPN service with a dedicated static IP. With that said, many people have reported increased ban rates (outside of this project) when using free VPN/proxy services. Many believe that your bot has the best odds of survival when you remain on your home IP. At the end of the day, it is up to you to decide how you approach this.
+It's important to understand that game creators are actively trying to detect and ban bots. The development process of writing a bot is heavily based on trial and error, and mistakes can lead to your character looking suspicious and/or triggering bot-detection methods employed by the game's creator. Consider creating a throwaway account for scripting. I do not recommend using scripts on accounts you are not comfortable losing.
 
 ## Help
 If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/Znks7Smya4).
@@ -14,7 +14,7 @@ If you need help at any point, feel free to ask for help in the [OSBC Discord](h
 <br></br>
 
 # Part 1: The Basics
-This is an interactive tutorial. It can be followed using a fresh OSRS account straight out of Lumby. If you intend to use OSBC for RSPS botting, it is recommended that you follow this tutorial anyways. The concepts are the same.
+This is an interactive tutorial. It can be followed using a fresh account straight out of Lumby. If you intend to use OSBC for RSPS botting, it is recommended that you follow this tutorial anyways. The concepts are the same.
 
 ## Create the Bot File
 1. In the `src/model/osrs/` folder, duplicate the `template.py` file and rename it to something meaningful. For example, `my_bot.py`.
@@ -27,9 +27,9 @@ This is an interactive tutorial. It can be followed using a fresh OSRS account s
 3. Close the UI for now.
 
 ## Understanding Bot Class Hierarchy
-OSBC bots follow a hierarchical structure, where the `Bot` baseclass is at the top. It defines functionality that all bots have (E.g., play, stop, check HP, drop items, etc). `RuneLiteBot` is an extension of this class, providing functionality specific to bots operating on RL-based games (E.g., locating outlined objects/npcs). Furthermore, each *game* should have a baseclass that extends from either `Bot` or `RuneLiteBot`. Doing so will allow you to define game-specific functionality (E.g., use a custom teleport interface in an RSPS). Finally, each *bot* should extend from the appropriate game-specific baseclass.
+OSBC bots follow a hierarchical structure, with the `Bot` baseclass at the top. It defines the functionality that all bots have (E.g., play, stop, check HP, drop items, etc). `RuneLiteBot` is an extension of this class, providing functionality specific to bots operating on RL-based games (E.g., locating outlined objects/npcs). Furthermore, each *game* should have a base class that extends from either `Bot` or `RuneLiteBot`. Doing so will allow you to define game-specific functionality (E.g., use a custom teleport interface in an RSPS). Finally, each *bot* should extend from the appropriate game-specific base class.
 
-You may be wondering why we need `OSRSBot` (the OSRS bot baseclass) since it is practically empty. It's important to note that all bots have a `game_title` attribute, which is used to decide where the bot appears on the UI. The `OSRSBot` class sets this attribute once so that all inheriting bots don't have to. Plus, it gives developers an opportunity to define game-specific functionality in the future, if necessary.
+You may be wondering why we need `OSRSBot` (the OSRS bot base class) since it is practically empty. It's important to note that all bots have a `game_title` attribute, which is used to decide where the bot appears on the UI. The `OSRSBot` class sets this attribute once so that all inheriting bots don't have to. Plus, it gives developers an opportunity to define game-specific functionality in the future, if necessary.
 
 Within your bot, use the `self.` keyword to access any properties/features of parent classes. **Please look at `src/model/bot.py` and `src/model/runelite_bot.py` to see what functionality is available.**
 
@@ -72,7 +72,7 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
 2. In the navigation pane on the left, click the dropdown menu and select "OSRS".
 3. Click `Launch OSRS` to start RuneLite. Locate the RuneLite executable if it is your first time. This launches the game with custom settings that OSBC needs to function.
    1. ***NOTE:*** If you are running RuneLite v1.9.11.2 or greater, OSBC may ask you to locate the **Profile Manager** folder as well. This is typically located in `C:\Users\<username>\.runelite\profiles2`. You must select the `profiles2` folder, not the `.runelite` folder.
-4. In the game, log in to your OSRS account.
+4. In the game, log in to your account.
 5. Back in OSBC, select your bot from the list on the left.
 6. Open the `Options` panel and set the bot to run for 1 minute.
 7. In the OSBC UI, click the `Play` button to start the bot. Hover over the button to see a key-bound shortcut.
