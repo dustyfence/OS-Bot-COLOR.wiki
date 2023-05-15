@@ -9,7 +9,7 @@ Botting in Old School RuneScape is against the rules of the game. Do so at your 
 It's important to understand that game creators are actively trying to detect and ban bots. The development process of writing a bot is heavily based on trial and error, and mistakes can lead to your character looking suspicious and/or triggering bot-detection methods employed by the game's creator. Consider creating a throwaway account for scripting. I do not recommend using scripts on accounts you are not comfortable losing.
 
 ## Help
-If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/Znks7Smya4).
+If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/S6DXZfma5z).
 
 <br></br>
 
