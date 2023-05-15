@@ -1,20 +1,17 @@
 ## Prerequisites
-This tutorial will walk you through the basics of creating your first OSBC bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). Before beginning, consider reading the [Design](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Design) document to better understand the architecture of OSBC. Please see the [Developer Setup](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Developer-Setup) page for instructions on how to set up your development environment.
+This tutorial will walk you through the basics of creating your first bot. It is helpful to understand the basics of object-oriented programming ([variables](https://www.w3schools.com/python/python_variables.asp), [for loops](https://www.w3schools.com/python/python_for_loops.asp), [while loops](https://www.w3schools.com/python/python_while_loops.asp), [functions](https://www.w3schools.com/python/python_functions.asp) and [classes](https://www.w3schools.com/python/python_classes.asp)). Before beginning, consider reading the [Design](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Design) document to better understand the architecture of OSBC. Please see the [Developer Setup](https://github.com/kelltom/OSRS-Bot-COLOR/wiki/Developer-Setup) page for instructions on how to set up your development environment.
 
 It is also important that your operating system is not running a scaled resolution. In other words, you must be running 100% scaling.
 
 ## Safety
-Botting in Old School RuneScape is against the rules of the game. Do so at your own risk.
+Botting in OSRS is against the rules of the game. Do so at your own risk.
 
-It's important to understand that game creators are actively trying to detect and ban bots. The development process of writing a bot is heavily based on trial and error, and mistakes can lead to your character looking suspicious and/or triggering bot-detection methods employed by the game's creator. Consider creating a throwaway account for scripting. I do not recommend using scripts on accounts you are not comfortable losing.
-
-## Help
-If you need help at any point, feel free to ask for help in the [OSBC Discord](https://discord.gg/S6DXZfma5z).
+It's important to understand that game creators are actively trying to detect and ban bots. The development process of writing a bot is heavily based on trial and error, and mistakes can lead to your character looking suspicious and/or triggering bot-detection methods employed by the game's creator. I do not recommend using scripts on the live, official version of the game.
 
 <br></br>
 
 # Part 1: The Basics
-This is an interactive tutorial. It can be followed using a fresh account straight out of Lumby. If you intend to use OSBC for RSPS botting, it is recommended that you follow this tutorial anyways. The concepts are the same.
+This is an interactive tutorial. It can be followed using a fresh account straight out of Lumby. If you intend to use OSBC for RSPS botting, the concepts of this tutorial will apply.
 
 ## Create the Bot File
 1. In the `src/model/osrs/` folder, duplicate the `template.py` file and rename it to something meaningful. For example, `my_bot.py`.
@@ -29,7 +26,7 @@ This is an interactive tutorial. It can be followed using a fresh account straig
 ## Understanding Bot Class Hierarchy
 OSBC bots follow a hierarchical structure, with the `Bot` baseclass at the top. It defines the functionality that all bots have (E.g., play, stop, check HP, drop items, etc). `RuneLiteBot` is an extension of this class, providing functionality specific to bots operating on RL-based games (E.g., locating outlined objects/npcs). Furthermore, each *game* should have a base class that extends from either `Bot` or `RuneLiteBot`. Doing so will allow you to define game-specific functionality (E.g., use a custom teleport interface in an RSPS). Finally, each *bot* should extend from the appropriate game-specific base class.
 
-You may be wondering why we need `OSRSBot` (the OSRS bot base class) since it is practically empty. It's important to note that all bots have a `game_title` attribute, which is used to decide where the bot appears on the UI. The `OSRSBot` class sets this attribute once so that all inheriting bots don't have to. Plus, it gives developers an opportunity to define game-specific functionality in the future, if necessary.
+You may be wondering why we need `OSRSBot` (the OSRS bot base class) since it is practically empty. It's important to note that all bots have a `game_title` attribute, which dictates what appears in the "Select a Game" dropdown menu on the UI, as well as what window/process the script looks for when it initializes. The `OSRSBot` class sets this attribute once so that all inheriting bots don't have to. Plus, it gives you an opportunity to define game-specific functionality in the future, if necessary.
 
 Within your bot, use the `self.` keyword to access any properties/features of parent classes. **Please look at `src/model/bot.py` and `src/model/runelite_bot.py` to see what functionality is available.**
 
@@ -82,15 +79,15 @@ OSBC has a built-in logging system that allows you to log messages to the UI. Th
 9. Close the UI. You can keep RuneLite running.
 
 ## RuneLite Settings
-OSBC depends on a special RuneLite plugin configuration to work properly. OSBC only uses official plugins. When you launch RuneLite via OSBC's interface, it will look for a settings file in the `src/runelite_settings/` folder with a name that matches this format: `<game_title>_settings.properties`. For more on configuring a bot to use a custom RuneLite plugin configuration, see [Launching a Bot with Custom Settings](Launching-a-Bot-With-Custom-Settings).
+OSBC depends on a special RuneLite plugin configuration to work properly. OSBC only uses plugins found on the official Plugin Hub. When you launch RuneLite via OSBC's interface, it will look for a settings file in the `src/runelite_settings/` folder with a name that matches this format: `<game_title>_settings.properties`. For more on configuring a bot to use a custom RuneLite plugin configuration, see [Launching a Bot with Custom Settings](Launching-a-Bot-With-Custom-Settings).
 
 <br></br>
 # Part 2: Options Menu
 In this section, we will add more options to our bot's options menu. OSBC has 4 built-in widgets that you can use to collect user input:
-* `Checkbox`
-* `Dropdown`
 * `Slider`
 * `Text Edit`
+* `Checkbox`
+* `Dropdown`
 
 Examples:
 ```python
@@ -159,7 +156,7 @@ Visit the [Testing a Bot Without the UI](Testing-a-Bot-Without-the-UI) page for 
 
 <br></br>
 # Part 3: Utilities
-OSBC has built-in utilities that can be used to enhance bot functionality. Many OSBC utilties have already been bundled into easy-to-use functions that belong to `Bot` or `RuneLiteBot` (and thus, can be accessed using the `self.` keyword). Alternatively, you can import utilities directly into your bot file and use them as needed.
+OSBC has built-in utilities that can be used to enhance bot functionality. Many OSBC utilities have already been bundled into easy-to-use functions that belong to `Bot` or `RuneLiteBot` (and thus, can be accessed using the `self.` keyword). Alternatively, you can import utilities directly into your bot file and use them as needed.
 ## Window & Mouse
 By default, when a bot is started, OSBC scans your monitor for the game window, then performs a series of image-matching operations to locate various UI elements. This process is handled *automatically* by the `Window` utility, and the results are stored in a Bot property called `win`. After this happens, the `main_loop()` begins.
 
@@ -217,7 +214,7 @@ The `self.mouse.move_to()` function expects a pixel position as input. Pixels on
 
 The `self.win.game_view` property is a `Rectangle` object. It represents the area of the screen where the world is rendered. The `get_center()` function returns the center of the rectangle as a `Point`, which also happens to be the position of the player character.
 
-Rectangles have other useful properties. You can access its width and height, it's top & left-most pixels, corner pixels, etc. Most importantly, you can access a random point within the rectangle using the `random_point()` function, which uses sophisticated randomization to emulate human-like patterns over time. It's also worth mentioning that Rectangles can be *screenshotted* using the `screenshot()` function. This is used during image-matching and OCR operations.
+Rectangles have other useful properties. You can access its width and height, its top & left-most pixels, corner pixels, etc. Most importantly, you can access a random point within the rectangle using the `random_point()` function, which uses sophisticated randomization to emulate human-like patterns over time. It's also worth mentioning that Rectangles can be *screenshotted* using the `screenshot()` function. This is used during image-matching and OCR operations.
 
 ### Adjust the Bot to Use Random Points
 1. Let's modify our bot to use random points instead of the center of the rectangle.
@@ -253,7 +250,7 @@ import utilities.random_util as rd
             if rd.random_chance(probability=0.05) and self.take_breaks:
                 self.take_break(max_seconds=15)
 ```
-In English, this code translates to: "If the user has enabled breaks, there is a a 5% chance that we will take a random-length break (no longer than 15 seconds)."
+In English, this code translates to: "If the user has enabled breaks, there is a 5% chance that we will take a random-length break (no longer than 15 seconds)."
 
 `self.take_break()` is a function that is defined in the `Bot` class. It is a simple way to take a random pause while elegantly updating the message log with the break duration. It also makes use of the RandomUtil module.
 
@@ -267,7 +264,7 @@ Assuming you are using a fresh OSRS account with access to an axe and tinderbox,
 
 In the game:
 1. Move your character near normal trees.
-2. Hold `Shift` and `right-click` the trees to tag them. Default color is Pink. Tag at least 3 trees.
+2. Hold `Shift` and `right-click` the trees to tag them. The default color is Pink. Tag at least 3 trees.
 
 In your code:
 1. Import the `Color` module:
@@ -307,7 +304,7 @@ import utilities.color as clr
 Here, we make use of `self.get_all_tagged_in_rect()`, which is a function defined in the `RuneLiteBot` class. It needs to know what Rectangle to search within, and what color to search for. The vast majority of colors you'll ever need are defined in the `Color` module, hence why we use `clr.PINK`. You can also define your own colors using the `Color` class.
 
 ### Finding Nearest Objects
-Rarely do we need to know the location of all tagged objects on screen. Typically, we only care about the one nearest to the player. To find the nearest object, we can use the `get_nearest_tag()` function. This function is also defined in the `RuneLiteBot` class. It only requires a Color as input, since it knows to search within the game view.
+Rarely do we need to know the location of all tagged objects on the screen. Typically, we only care about the one nearest to the player. To find the nearest object, we can use the `get_nearest_tag()` function. This function is also defined in the `RuneLiteBot` class. It only requires a Color as input, since it knows to search within the game view.
 
 1. Modify the tree-searching code in the `main_loop()` function to look like this:
 ```python
