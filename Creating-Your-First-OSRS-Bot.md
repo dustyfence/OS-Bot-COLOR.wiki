@@ -26,12 +26,12 @@ This is an interactive tutorial. It can be followed using a fresh account straig
 ## Understanding Bot Class Hierarchy
 OSBC bots follow a hierarchical structure, with the `Bot` baseclass at the top. It defines the functionality that all bots have (E.g., play, stop, check HP, drop items, etc). `RuneLiteBot` is an extension of this class, providing functionality specific to bots operating on RL-based games (E.g., locating outlined objects/npcs). Furthermore, each *game* should have a base class that extends from either `Bot` or `RuneLiteBot`. Doing so will allow you to define game-specific functionality (E.g., use a custom teleport interface in an RSPS). Finally, each *bot* should extend from the appropriate game-specific base class.
 
-You may be wondering why we need `OSRSBot` (the OSRS bot base class) since it is practically empty. It's important to note that all bots have a `game_title` attribute, which dictates what appears in the "Select a Game" dropdown menu on the UI, as well as what window/process the script looks for when it initializes. The `OSRSBot` class sets this attribute once so that all inheriting bots don't have to. Plus, it gives you an opportunity to define game-specific functionality in the future, if necessary.
+You may be wondering why we need `OSRSBot` (the OSRS bot base class) since it is practically empty. It's important to note that all bots have a `game_title` attribute, which dictates what appears in the "Select a Game" dropdown menu on the UI. The `OSRSBot` class once sets this attribute so all inheriting bots don't have to. Plus, it gives you an opportunity to define game-specific functionality in the future, if necessary.
 
 Within your bot, use the `self.` keyword to access any properties/features of parent classes. **Please look at `src/model/bot.py` and `src/model/runelite_bot.py` to see what functionality is available.**
 
 ## Understanding the Bot Template
-The `template.py` file contains a basic bot skeleton. It is a good idea to start with this template and modify it as needed.
+The `template.py` file contains a basic bot skeleton. Starting with this template and modifying it as needed is a good idea.
 
 All bots have 4 mandatory functions:
 ```python
