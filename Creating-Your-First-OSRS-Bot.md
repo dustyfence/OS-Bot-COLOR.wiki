@@ -193,7 +193,7 @@ Since these utilities are innate to all bots, we can access them using the `self
 
         self.update_progress(1)
         self.log_msg("Finished.")
-        self.set_status(BotStatus.STOPPED)
+        self.stop()
 ```
 
 ### Test it Out
@@ -297,7 +297,7 @@ import utilities.color as clr
 
         self.update_progress(1)
         self.log_msg("Finished.")
-        self.set_status(BotStatus.STOPPED)
+        self.stop()
 ```
 3. Test your bot. You should see the mouse move to each tree in the game view.
 
@@ -420,7 +420,6 @@ import utilities.api.item_ids as ids
 import utilities.color as clr
 import utilities.random_util as rd
 from model.osrs.osrs_bot import OSRSBot
-from model.runelite_bot import BotStatus
 from utilities.api.morg_http_client import MorgHTTPSocket
 import utilities.imagesearch as imsearch
 
@@ -513,6 +512,5 @@ class OSRSTutorial(OSRSBot):
 
         self.update_progress(1)
         self.log_msg("Finished.")
-        self.set_status(BotStatus.STOPPED)
-
+        self.stop()
 ```
