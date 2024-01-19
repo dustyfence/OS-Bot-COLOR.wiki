@@ -364,7 +364,7 @@ What's happening here, is we are asking the API for all of the inventory slots t
 This is a very simple example of how to use the APIs.
 
 ## Optical Character Recognition
-OSBC has a built-in OCR module that can read text from the game. It's designed to work directly with official RuneScape fonts. It is a highly accurate and extremely fast way to read text from the game.
+OSBC has a built-in OCR module that can read text from the game. It is a highly accurate and extremely fast way to read text from the game.
 
 Some functions in `Bot` and `RuneLiteBot` make use of this module. For example, `self.get_hp()` uses OCR to read the HP value next to the minimap. `self.pickup_loot()` (RuneLite only) uses OCR to read Ground Items text.
 
