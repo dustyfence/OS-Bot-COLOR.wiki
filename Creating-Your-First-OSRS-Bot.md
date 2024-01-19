@@ -6,7 +6,7 @@ It is also important that your operating system is not running a scaled resoluti
 ## Warning
 Botting in OSRS is against the rules of the game. Do so at your own risk.
 
-It's important to understand that game creators are actively trying to detect and ban bots. The development process of writing a bot is heavily based on trial and error, and mistakes can lead to your character looking suspicious and/or triggering bot-detection methods employed by the game's creator. I do not recommend using scripts on the live, official version of the game.
+It's important to understand that game creators are actively trying to detect and disrupt bots. The development process of writing a bot is heavily based on trial and error, and mistakes can lead to your character looking suspicious and/or triggering automatic bot-detection methods employed by the developers. I do not recommend using scripts on the live, official version of the game.
 
 <br></br>
 
