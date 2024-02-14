@@ -4,9 +4,7 @@ This tutorial will walk you through the basics of creating your first bot. It is
 It is also important that your operating system is not running a scaled resolution. In other words, you must be running 100% scaling.
 
 ## Warning
-Botting in OSRS is against the rules of the game. Do so at your own risk.
-
-It's important to understand that game creators are actively trying to detect and disrupt bots. The development process of writing a bot is heavily based on trial and error, and mistakes can lead to your character looking suspicious and/or triggering automatic bot-detection methods employed by the developers. I do not recommend using scripts on the live, official version of the game.
+Botting/macroing in most online games is against the rules. Do so at your own risk. The development process of writing a bot is heavily based on trial and error, and testing can lead to your accounts looking suspicious and/or triggering automatic bot-detection methods employed by the game developers. I do not recommend using scripts on live, official game servers.
 
 <br></br>
 
