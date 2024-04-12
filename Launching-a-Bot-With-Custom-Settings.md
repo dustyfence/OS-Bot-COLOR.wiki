@@ -28,14 +28,14 @@ This tutorial assumes you already have a bot script to work with. This tutorial 
 3. ***(Legacy RuneLite only)*** Log out, and close RuneLite. Your custom settings have been saved to `src/runelite_settings/temp.properties` in the OSBC filesystem. You can either leave this file here for now, or move it to an easier-to-access location.
 
 ## Step 3: Organize Your Bot Files
-Next, we are going to bundle your bot file along with its custom settings file into a single folder. This will make it neat and tidy. Additionally, it'll be easier to distribute your bot to others if you decide to do so.
+Next, we are going to bundle your bot file along with its custom settings file into a single folder. This is for organizational purposes, and it allows your script to be more independent.
 
 1. In `src/model/<game>/` create a new folder where your bot file & settings file will live. Give it a name relevant to `<bot>`.
-   1. E.g., if my bot is called "`OSRSCombat`", I might name it's parent folder "`Combat`".
+   1. E.g., if my bot is called "`OSRSCombat`", I might name its parent folder "`Combat`".
 2. Move your bot file into this new folder.
 3. In `src/model/<game>/__init__.py`, adjust the reference to your bot such that it points to the new location (`from .<folder_filename>.<bot_filename> import <bot>`).
 4. Move the plugin config (`.properties`) file from *Step 2* into the new folder. Rename it to `custom_settings.properties`.
-5. Edit this file, removing any lines that contain `rsprofile`. These lines may contain your account name, so it is best to remove them if you plan to distribute your bot.
+5. Edit this file, removing any lines that contain `rsprofile`. These lines may contain your account name, so it is best to remove them.
 
 ## Step 4: Add a Launch Button to Your Bot's Control Panel
 1. In `src/model/<game>/<bot>.py`, import the `game_launcher` utility, and `pathlib`.
